@@ -28,8 +28,9 @@ const Cart = () => {
     <section className="section">
         <div className="section-heading">
             <div>
-                <span className="eyebrow">YOUR ORDER</span>
-                <h1>Cart</h1>
+                <p className="section-eyebrow">YOUR ORDER</p>
+                <h1 className='section-title'>Cart</h1>
+                <p className="section-description">Add your favourate itmes to cart</p>
             </div>
         </div>
             {

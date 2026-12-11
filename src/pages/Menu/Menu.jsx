@@ -34,6 +34,7 @@ const Menu = () => {
             <div>
                 <p className="section-eyebrow">Menu</p>
                 <h1 className="section-title">Waht would you like ?</h1>
+                <p className="section-description">Explore items</p>
             </div>
         </header>
         {

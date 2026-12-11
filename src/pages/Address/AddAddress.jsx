@@ -126,8 +126,13 @@ const AddAddress = () => {
   };
   return (
     <section className="section">
-      <span className="eyebrow">Profile</span>
-      <h1>Add Address</h1>
+      <header className="section-header">
+        <div>
+          <p className="section-eyebrow">Profile</p>
+          <h1 className="section-title">Add Address</h1>
+          <p className="section-description">Manage profile</p>
+        </div>
+      </header>
       {error && <div className="error">{error}</div>}
       <div className="location-choose">
         <button

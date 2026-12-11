@@ -5,7 +5,7 @@ const MenuItemCard = ({menuItem}) => {
     const {addItem} = useCart();
     const image = menuItem.image?.url
   return (
-    <article className="menuItem-card">
+    <article className="menuItem-container">
         {
             image?(
                 <img src={image} alt={menuItem.name || "Food"}/>

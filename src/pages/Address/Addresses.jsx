@@ -42,10 +42,10 @@ const Addresses = () => {
     <section className="section">
         <div className="section-headign">
             <div>
-                <span className="eyebrow">PROFILE</span>
-                <h1>Addresses</h1>
+                <p className="section-eyebrow">PROFILE</p>
+                <h1 className="section-title">Addresses</h1>
+                <p className="section-description">Profile management</p>
             </div>
-
         </div>
         {error && <div className="error">{error}</div>}
         {
