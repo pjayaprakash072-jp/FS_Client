@@ -28,63 +28,80 @@ export const CartProvider = ({children})=>{
             )
         )
     },[])
-    useEffect(
-        ()=>{
-            const loadCart = async()=>{
-                if(!isAuthenticated){
-                    try{
-                        const guestCart = JSON.parse(localStorage.getItem("foodstack_cart") || "[]");
-                        dispatch(
-                            {
-                                type:"SET_CART",
-                                payload:Array.isArray(guestCart)? guestCart:[]
-                            }
-                        );
-                    }catch(error){
-                        console.log("Failed to load gurst cart",error)
-                        dispatch(
-                            {
-                                type:"SET_CART",
-                                payload:[]
-                            }
-                        );
-                    }
-                    return
-                }
-                dispatch(
-                    {
-                        type:"SET_LOADING",
-                        payload:true
-                    }
-                );
-                try {
-                    const guestCart = JSON.parse(localStorage.getItem("foodstack_cart") || "[]");
-                    let data;
-                    if(guestCart.length >0){
-                        data = await cartService.merge(guestCart);
-                        localStorage.removeItem("foodstack_cart");
-                    }else{
-                        data = await cartService.getall();
-                    }
+
+    const loadCart = async(cancelled)=>{
+
+
+        if(!isAuthenticated){
+            try{
+                const guestCart = JSON.parse(localStorage.getItem("foodstack_cart") || "[]");
+                if(!cancelled){
                     dispatch(
                         {
                             type:"SET_CART",
-                            payload:formatCartItems(data.cartItems)
-                        }
-                    )
-                } catch (error) {
-                    console.log("Failed to load cart"),
-                    error
-                }finally{
-                    dispatch(
-                        {
-                            type:"SET_LOADING",
-                            payload:false
+                            payload:Array.isArray(guestCart)? guestCart:[]
                         }
                     );
                 }
-            };
-            loadCart();
+            }catch(error){
+                console.log("Failed to load gurst cart",error);
+                if(!cancelled){
+                    dispatch(
+                        {
+                            type:"SET_CART",
+                            payload:[]
+                        }
+                    );
+                }
+            }
+            return;
+        }
+        dispatch(
+            {
+                type:"SET_LOADING",
+                payload:true
+            }
+        );
+        try {
+            const guestCart = JSON.parse(localStorage.getItem("foodstack_cart") || "[]");
+            let data;
+            if(Array.isArray(guestCart) && guestCart.length >0){
+                data = await cartService.merge(guestCart);
+                localStorage.removeItem("foodstack_cart");
+            }else{
+                data = await cartService.getall();
+            }
+            if(!cancelled){
+                dispatch(
+                    {
+                        type:"SET_CART",
+                        payload:formatCartItems(data.cartItems)
+                    }
+                )
+            }
+        } catch (error) {
+            console.log("Failed to load cart",error)
+            
+        }finally{
+            if(!cancelled){
+                dispatch(
+                    {
+                        type:"SET_LOADING",
+                        payload:false
+                    }
+                );
+            }
+        }
+    };
+    useEffect(
+        ()=>{
+            let cancelled = false;
+
+            loadCart(cancelled);
+
+            return ()=>{
+                cancelled = true;
+            }
         },[isAuthenticated,formatCartItems]
     )
     useEffect(
@@ -97,6 +114,7 @@ export const CartProvider = ({children})=>{
     )
     const addItem = useCallback(async(item)=>{
 
+        const previousItems = items;
         dispatch(
             {
                 type:"ADD_ITEM",
@@ -117,8 +135,8 @@ export const CartProvider = ({children})=>{
         }catch(error){
             dispatch(
                 {
-                    type:"ROLLBACK_ADD_ITEM",
-                    payload:item._id
+                    type:"RESTORE_CART",
+                    payload:previousItems
                 }
             )
             console.log("Failed to add item",
@@ -147,13 +165,14 @@ export const CartProvider = ({children})=>{
 
 
 const removeItem =useCallback(async(id)=>{
+    const previousItems = items;
+    dispatch(
+        {
+            type:"REMOVE_ITEM",
+            payload:id
+        }
+    )
     if(!isAuthenticated){
-        dispatch(
-            {
-                type:"REMOVE_ITEM",
-                payload:id
-            }
-        )
         return;
     }
     try {
@@ -165,6 +184,12 @@ const removeItem =useCallback(async(id)=>{
             }
         );
     } catch (error) {
+        dispatch(
+            {
+                type:"RESTORE_CART",
+                payload:previousItems
+            }
+        )
         console.log(
             "Failed to remove item",
             error
@@ -178,13 +203,14 @@ const updateQuantity = useCallback(async(id,quantity)=>{
         await removeItem(id);
         return;
     } 
+    const previousItems = items;
+    dispatch(
+        {
+            type:"UPDATE_QUANTITY",
+            payload:{id,quantity}
+        }
+    )
     if(!isAuthenticated){
-        dispatch(
-            {
-                type:"UPDATE_QUANTITY",
-                payload:{id,quantity}
-            }
-        )
         return;
     }
     try {
@@ -193,16 +219,23 @@ const updateQuantity = useCallback(async(id,quantity)=>{
             type:"SET_CART",
             payload:formatCartItems(data.cartItems)
         }
-        )
-    } catch (error) {
-        console.log(
-            "Failed to update quality",
-            error
+    )
+} catch (error) {
+    dispatch(
+        {
+            type:"RESTORE_CART",
+            payload:previousItems
+        }
+    )
+    console.log(
+        "Failed to update quality",
+        error
         )
     }
 },[isAuthenticated,formatCartItems,removeItem]);
 
 const clearCart = useCallback(async()=>{
+    const previousItems = items;
     if(!isAuthenticated){
         dispatch(
             {
@@ -219,6 +252,12 @@ const clearCart = useCallback(async()=>{
             }
         )
     }catch(error){
+        dispatch(
+            {
+                type:"RESTORE_CART",
+                payload:previousItems
+            }
+        )
         console.log(
             "Failed to clear cart",
             error
@@ -260,6 +299,8 @@ const getItemsByOutlet =useCallback (
     },[items]
 )
 const clearOutletcart = useCallback(async(outletId)=>{
+    const outletItems = getItemsByOutlet(outletId);
+    const previousItems = items;
     dispatch(
         {
         type:"CLEAR_OUTLET_CART",
@@ -270,18 +311,19 @@ const clearOutletcart = useCallback(async(outletId)=>{
         return;
     }
     try {
-        const outletItems = getItemsByOutlet(outletId);
-        for(const item of outletItems){
-            await cartService.remove(item._id);
-        }
-        dispatch(
-            {
-                type:"CLEAR_OUTLET_CART",
-                payload:outletId
-            }
+        await Promise.all(
+            outletItems.map(
+                item => cartService.remove(item._id)
+            )
         )
     } catch (error) {
-
+        
+        dispatch(
+            {
+                type:"RESTORE_CART",
+                payload:previousItems
+            }
+        )
         console.log("Failed to clear Outlet cart",error)
     }
 },[isAuthenticated,getItemsByOutlet])

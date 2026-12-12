@@ -9,7 +9,7 @@ export const cartReducer = (state,action)=>{
     case "SET_CART":
       return{
         ...state,
-        itmes: action.payload
+        items: action.payload
       }
     case "SET_LOADING":
       return{
@@ -18,7 +18,7 @@ export const cartReducer = (state,action)=>{
       }
     case "ADD_ITEM":{
       const existingItem = state.items.find(
-        item => item._id == action.payload._id 
+        item => item._id === action.payload._id 
       );
       if(existingItem){
         return{
@@ -81,21 +81,10 @@ export const cartReducer = (state,action)=>{
             }
           )
         }
-      case "ROLLBACK_ADD_ITEM":{
-        const id = action.payload;
-        return{
-          ...state,
-          items: state.items.map(
-            item => item._id === id ? 
-            {
-              ...item,
-              quantity : item.quantity -1 
-            }:
-            item
-          ).filter(
-            item => item.quantity >0
-          )
-        }
+    case "RESTORE_CART":
+      return{
+        ...state,
+        items:action.payload
       }
     default:
       return state;

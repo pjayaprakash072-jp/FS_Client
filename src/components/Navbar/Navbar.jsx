@@ -70,15 +70,15 @@ const Navbar = ({ openSidebar }) => {
           <div className="navbar-actions">
             {token ? (
               <>
-                <button className="navbar-right-button">
+                <button className="navbar-user">
                   <NavLink to="/profile">
                     <UserCircle size={30} />
                   </NavLink>
                 </button>
-                  <button type="button" className="btn btn-logout " onClick={logout}>
-                    <LogOut size={19} />
-                    <span>logout</span>
-                  </button>
+                <button type="button" className="btn btn-logout " onClick={logout}>
+                  <LogOut size={19} />
+                  <span>logout</span>
+                </button>
               </>
             ) : (
               <>

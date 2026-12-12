@@ -9,16 +9,14 @@ const Cart = () => {
     if(!Object.keys(groupedItems).length){
         return (
             <div className="section">
-                <div className="empty-icon">
-                    <ShoppingBag/>
-                </div>
                 <EmptyState
                 title ="Your cart is Empty"
                 text="Add somethign delicious from a outlets."
+                emptybag
                 >
                     <div className='empty-actions'>
-                        <Link className="button primary" to="/outlets">Browse outlet</Link>
-                        <Link className="button primary" to="/menu">Browse Items</Link>
+                        <Link className="primary-btn" to="/outlets">Browse outlet</Link>
+                        <Link className="primary-btn" to="/menu">Browse Items</Link>
                     </div>
                 </EmptyState>
             </div>
