@@ -1,14 +1,22 @@
-import { createContext, useCallback, useEffect, useMemo, useState } from "react";
+import { createContext, useCallback, useEffect, useMemo, useReducer } from "react";
 import { useAuth } from './useAuth';
 import cartService from "../services/cartService";
+
+import {
+    cartReducer,
+    initialState
+} from "./cartReducer";
 
 
 export const CartContext = createContext(null);
 
 export const CartProvider = ({children})=>{
     const {isAuthenticated} = useAuth();
-    const [items,setItems] = useState([]);
-    const [Loading,setLoading] = useState(false);
+    const [cartState,dispatch] = useReducer(
+        cartReducer,
+        initialState
+    )
+    const {items,Loading}= cartState;
 
     const formatCartItems = useCallback((cartItems=[])=>{
         return cartItems.filter((x)=>x?.item).map(
@@ -26,16 +34,29 @@ export const CartProvider = ({children})=>{
                 if(!isAuthenticated){
                     try{
                         const guestCart = JSON.parse(localStorage.getItem("foodstack_cart") || "[]");
-                        setItems(
-                            Array.isArray(guestCart)? guestCart:[]
+                        dispatch(
+                            {
+                                type:"SET_CART",
+                                payload:Array.isArray(guestCart)? guestCart:[]
+                            }
                         );
                     }catch(error){
                         console.log("Failed to load gurst cart",error)
-                        setItems([]);
+                        dispatch(
+                            {
+                                type:"SET_CART",
+                                payload:[]
+                            }
+                        );
                     }
                     return
                 }
-                setLoading(true);
+                dispatch(
+                    {
+                        type:"SET_LOADING",
+                        payload:true
+                    }
+                );
                 try {
                     const guestCart = JSON.parse(localStorage.getItem("foodstack_cart") || "[]");
                     let data;
@@ -45,14 +66,22 @@ export const CartProvider = ({children})=>{
                     }else{
                         data = await cartService.getall();
                     }
-                    setItems(
-                        formatCartItems(data.cartItems)
+                    dispatch(
+                        {
+                            type:"SET_CART",
+                            payload:formatCartItems(data.cartItems)
+                        }
                     )
                 } catch (error) {
                     console.log("Failed to load cart"),
                     error
                 }finally{
-                    setLoading(false);
+                    dispatch(
+                        {
+                            type:"SET_LOADING",
+                            payload:false
+                        }
+                    );
                 }
             };
             loadCart();
@@ -67,29 +96,31 @@ export const CartProvider = ({children})=>{
         [items,isAuthenticated]
     )
     const addItem = useCallback(async(item)=>{
+
+        dispatch(
+            {
+                type:"ADD_ITEM",
+                payload:item
+            }
+        )
         if(!isAuthenticated){
-            setItems(
-                (currnt)=>{ // currnt is the exinsting the Array of itemsin local storage.
-                    const id = item._id;
-                    const found = currnt.find((x)=>x._id === id)
-                    if(found){
-                        return currnt.map(
-                            (x)=>(
-                                x._id === id ? {...x,quantity:x.quantity+1} : x
-                            )
-                        )
-                    }
-                    return [...currnt,{...item,quantity:1}];
-                }
-            );
             return;
         }
         try{
             const data = await cartService.add(item._id);
-            setItems(
-                formatCartItems(data.cartItems)
+            dispatch(
+                {
+                    type:"SET_CART",
+                    payload:formatCartItems(data.cartItems)
+                }
             )
         }catch(error){
+            dispatch(
+                {
+                    type:"ROLLBACK_ADD_ITEM",
+                    payload:item._id
+                }
+            )
             console.log("Failed to add item",
                 error
             )
@@ -117,14 +148,22 @@ export const CartProvider = ({children})=>{
 
 const removeItem =useCallback(async(id)=>{
     if(!isAuthenticated){
-        setItems(
-            (current)=> current.filter( (x)=> x._id !== id)
+        dispatch(
+            {
+                type:"REMOVE_ITEM",
+                payload:id
+            }
         )
         return;
     }
     try {
         const data = await cartService.remove(id);
-        setItems(formatCartItems(data.cartItems));
+        dispatch(
+            {
+                type:"SET_CART",
+                payload:formatCartItems(data.cartItems)
+            }
+        );
     } catch (error) {
         console.log(
             "Failed to remove item",
@@ -140,21 +179,20 @@ const updateQuantity = useCallback(async(id,quantity)=>{
         return;
     } 
     if(!isAuthenticated){
-        setItems(
-            (current)=>(
-                current.map(
-                    (x)=>(
-                        x._id === id ? {...x , quantity} :x
-                    )
-                )
-            )
+        dispatch(
+            {
+                type:"UPDATE_QUANTITY",
+                payload:{id,quantity}
+            }
         )
         return;
     }
     try {
         const data = await cartService.update(id,quantity);
-        setItems(
-            formatCartItems(data.cartItems)
+        dispatch({
+            type:"SET_CART",
+            payload:formatCartItems(data.cartItems)
+        }
         )
     } catch (error) {
         console.log(
@@ -166,12 +204,20 @@ const updateQuantity = useCallback(async(id,quantity)=>{
 
 const clearCart = useCallback(async()=>{
     if(!isAuthenticated){
-        setItems([]);
+        dispatch(
+            {
+                type:"CLEAR_CART"
+            }
+        )
         return;
     }
     try{
         await cartService.clear();
-        setItems([]);
+        dispatch(
+            {
+                type:"CLEAR_CART"
+            }
+        )
     }catch(error){
         console.log(
             "Failed to clear cart",
@@ -214,16 +260,13 @@ const getItemsByOutlet =useCallback (
     },[items]
 )
 const clearOutletcart = useCallback(async(outletId)=>{
+    dispatch(
+        {
+        type:"CLEAR_OUTLET_CART",
+        payload:outletId
+        }
+    )
     if(!isAuthenticated){
-        setItems(
-            (current)=>
-                current.filter(
-                    (item)=>{
-                        const itemOutletId = item.outlet &&  typeof item.outlet === "object"? item.outlet._id : item.outlet;
-                        return String(itemOutletId) !== String(outletId)
-                    }
-                )
-        )
         return;
     }
     try {
@@ -231,16 +274,14 @@ const clearOutletcart = useCallback(async(outletId)=>{
         for(const item of outletItems){
             await cartService.remove(item._id);
         }
-        setItems(
-            (current)=>
-                current.filter(
-                    (item)=>{
-                        const itemOutletId = item.outlet&& typeof item.outlet === "object"? item.outlet._id : item.outlet;
-                        return String(itemOutletId) !== String(outletId)
-                    }
-                )
+        dispatch(
+            {
+                type:"CLEAR_OUTLET_CART",
+                payload:outletId
+            }
         )
     } catch (error) {
+
         console.log("Failed to clear Outlet cart",error)
     }
 },[isAuthenticated,getItemsByOutlet])
