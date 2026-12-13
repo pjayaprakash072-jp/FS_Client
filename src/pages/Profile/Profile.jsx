@@ -50,8 +50,13 @@ const Profile = () => {
     }
   return (
     <section className="section">
-        <span className="eyebrow">Account</span>
-        <h1>Profile</h1>
+        <div className="section-heading">
+            <div>
+                <p className="section-eyebrow">Account</p>
+                <h1 className="section-title">Profile</h1>
+                <p className="section-description">manage profile</p>
+            </div>
+        </div>
         <div className="profile-card">
             <div className="details">
                 <div className="avatar">{(user?.name || "U")[0].toUpperCase()}</div>

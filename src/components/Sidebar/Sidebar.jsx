@@ -2,7 +2,7 @@ import {  LayoutDashboard, ListOrdered, LogOut, ShoppingBag, Store, Utensils, X 
 import { NavLink } from "react-router-dom"
 import { useCart } from "../../context/useCart"
 import { useAuth } from "../../context/useAuth"
-const Sidebar = ({open,CloseSidebar}) => {
+const Sidebar = ({open,CloseSidebar,dark,setDark}) => {
   const {logout} = useAuth();
   const {totalItems} = useCart();
   const userLinks = [
@@ -53,6 +53,13 @@ const Sidebar = ({open,CloseSidebar}) => {
                   )
                 )
               }
+              <button 
+              className="sidebar-link"
+              onClick={()=>setDark(!dark)}
+              >
+                <span>{dark? "☀️":"🌙"}</span>
+                <span>{dark ?"Ligit":"Dark"}</span>
+              </button>
             </nav>
             <div className="sidebar-footer">
               <button 

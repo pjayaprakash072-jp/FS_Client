@@ -3,7 +3,6 @@ import { Menu, LogOut, UserCircle, ShoppingBag } from "lucide-react";
 import { useAuth } from "../../context/useAuth";
 import { NavLink } from "react-router-dom";
 import { useCart } from "../../context/useCart";
-import { useEffect, useState } from "react";
 import Modal from "../Common/Modal";
 import Login from "../../pages/Auth/Login";
 import Register from "../../pages/Auth/Register";
@@ -16,21 +15,11 @@ import useOpenModal from './../../context/useOpenModal';
     {to:"/cart",label:"Cart"},
     // {to:"/orders",label:"Orders"}
   ]
-const Navbar = ({ openSidebar }) => {
+const Navbar = ({ openSidebar,dark,setDark }) => {
   const { token, logout } = useAuth();
   const { totalItems } = useCart();
   const {openLogin,openRegister,setOpenLogin,setOpenRegister,loginPage,registerPage} = useOpenModal();
-  const [dark,setDark] = useState(
-    ()=>{
-      return localStorage.getItem("theme") === "dark";
-    }
-  );
-  useEffect(
-    ()=>{
-      document.documentElement.classList.toggle("dark",dark);
-      localStorage.setItem("theme" , dark? "dark":"light")
-    },[dark]
-  )
+
 
   return (
     <header className="navbar">
