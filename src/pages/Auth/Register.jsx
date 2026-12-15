@@ -52,7 +52,9 @@ const submit = async (e)=>{
               type="text"
               name="name"
               placeholder="Name"
+              value={form.name}
               onChange={update}
+              autoComplete="name"
               />
             </label>
             <label>
@@ -62,6 +64,8 @@ const submit = async (e)=>{
               type="email"
               name="email"
               placeholder="Email"
+              value={form.email}
+              autoComplete="email"
               onChange={update}
               />
             </label>
@@ -72,6 +76,8 @@ const submit = async (e)=>{
               type="password"
               name="password"
               placeholder="password"
+              value={form.password}
+              autoComplete="new-password"
               onChange={update}
               />
             </label>
@@ -82,10 +88,12 @@ const submit = async (e)=>{
               type="tel"
               name="phone"
               placeholder="phone"
+              value={form.phone}
+              autoComplete="tel"
               onChange={update}
               />
             </label>
-            <label className="span-2">
+            <label className=" msg-error span-2" role="alert">
               <ReCAPTCHA
               ref = {captahaRef}
               sitekey={import.meta.env.VITE_RECAPTCHA_SITE_KEY}
@@ -94,7 +102,7 @@ const submit = async (e)=>{
             {error && <div className="msg-error span-2">{error}</div>}
             <button className="primary-btn full-width span-2" type="submit" disabled={busy} >{busy?"Creating...":"Create Account"}</button>
             <p className="auth-footer span-2">
-              Already registered? <button onClick={openLog}>login</button>
+              Already registered? <button type="button" onClick={openLog}>login</button>
             </p>
           </form>
   )

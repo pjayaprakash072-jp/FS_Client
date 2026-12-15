@@ -32,7 +32,7 @@ const OutletList = ({compact}) => {
 
     const filtered = outlets.filter((o)=>`${o.name} ${o.city} ${o.area}`.toLowerCase().includes(search.toLowerCase()))
 
-    if(busy) return <Loader Label = "Findign Outlets..."/>
+    if(busy) return <Loader label = "Findign Outlets..."/>
   return (
     <section className={compact? "":"section"}>
         {

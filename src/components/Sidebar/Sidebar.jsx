@@ -9,19 +9,19 @@ const Sidebar = ({open,CloseSidebar,dark,setDark}) => {
     {id:"dashboard",to:"/",label:"Dashboard",icon:LayoutDashboard},
     {id:"outlets",to:"/outlets",label:"Outlets",icon:Store},
     {id:"items",to:"/menu",label:"Menu Items",icon:Utensils},
-    {id:"cart",to:"/cart",label:`Cart Items ${totalItems}`,icon:ShoppingBag},
+    {id:"cart",to:"/cart",label:"Cart",icon:ShoppingBag},
     {id:"orders",to:"/orders",label:"Orders",icon:ListOrdered},
   ]
   return ( // controling with css 
     <>
-        <div 
+        <div x
           className={`sidebar-overlay ${open ? "visible":"invisible"}`} 
           onClick={CloseSidebar}
           />  
         <aside className={`sidebar ${open ? "translate-x-0" : "-translate-x-full "}`}>
             <div className="sidebar-heading">
               <NavLink
-                to="/dashboard"
+                to="/"
                 className="sidebar-brand"
                 onClick={CloseSidebar}
               >
@@ -49,6 +49,11 @@ const Sidebar = ({open,CloseSidebar,dark,setDark}) => {
                     >
                       <Icon size={19}/>
                       <span>{label}</span>
+                      {
+                        id == "cart" && totalItems >0 &&(
+                          <b className="sidebar-cart-count">{totalItems}</b>
+                        )
+                      }
                     </NavLink>
                   )
                 )
@@ -58,7 +63,7 @@ const Sidebar = ({open,CloseSidebar,dark,setDark}) => {
               onClick={()=>setDark(!dark)}
               >
                 <span>{dark? "☀️":"🌙"}</span>
-                <span>{dark ?"Ligit":"Dark"}</span>
+                <span>{dark ?"Ligit Mode":"Dark Mode"}</span>
               </button>
             </nav>
             <div className="sidebar-footer">

@@ -1,21 +1,36 @@
-import { X } from "lucide-react"
+import { X } from "lucide-react";
+import { createPortal } from "react-dom";
 
-const Modal = ({children,title,open,close}) => {
-    if(!open)return null;
-  return (
+const Modal = ({ children, title, open, close }) => {
+  if (!open) return null;
+
+  return createPortal(
     <div className="modal-backdrop" onClick={close}>
-        <div className="modal" onClick={(e)=>e.stopPropagation()}>
-            <div className="modal-header">
-                <div></div>
-                <h3>{title}</h3>
-                <button className="icon-button" onClick={close}>
-                    <X size={15}/>
-                </button>
-            </div>
-            {children}
+        <div
+            className="modal"
+            role="dialog"
+            aria-modal="true"
+            aria-label={title}
+            onClick={(e) => e.stopPropagation()}
+            >
+        <div className="modal-header">
+            <div></div>
+            <h3>{title}</h3>
+            <button
+                type="button"
+                className="icon-button"
+                onClick={close}
+                aria-label="Close modal"
+            >
+            <X size={18} />
+            </button>
         </div>
-    </div>
-  )
-}
 
-export default Modal
+        {children}
+        </div>
+    </div>,
+    document.body,
+    );
+};
+
+export default Modal;

@@ -76,25 +76,33 @@ const Navbar = ({ openSidebar,dark,setDark }) => {
               </>
             )}
           </div>
-      <div className="md:hidden">
-        {
-          userLinks.map(
-            ({to,label})=>(
-              <NavLink
-              key={to}
-              to={to}
-              >
-                <span>{label}</span>
-              </NavLink>
-            )
-          )
-        }
+          <div className="md:hidden">
+            {
+              userLinks.map(
+                ({to,label})=>(
+                  <NavLink
+                  key={to}
+                  to={to}
+                  className={({isActive}) => isActive? "active":""}
+                  >
+                    <span>{label}</span>
+                  </NavLink>
+                )
+              )
+            }
+          </div>
       </div>
-      </div>
-      <Modal open={openLogin} close={()=>setOpenLogin(false)} title="Login">
+
+      <Modal 
+        open={openLogin} 
+        close={()=>setOpenLogin(false)} 
+        title="Login">
         <Login openReg = {registerPage}/>
       </Modal>
-      <Modal open={openRegister} close={()=>setOpenRegister(false)} title="Register">
+      <Modal 
+        open={openRegister} 
+        close={()=>setOpenRegister(false)} 
+        title="Register">
         <Register openLog={loginPage}/>
       </Modal>
     </header>
