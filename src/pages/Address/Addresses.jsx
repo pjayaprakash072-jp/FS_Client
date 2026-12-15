@@ -39,45 +39,61 @@ const Addresses = () => {
     }
     if(busy) return <Loader label="Finding Saved Addresses"/>
   return (
-    <section className="section">
-        <div className="section-headign">
-            <div>
-                <p className="section-eyebrow">PROFILE</p>
-                <h1 className="section-title">Addresses</h1>
-                <p className="section-description">Profile management</p>
-            </div>
+<section className="section">
+    <div className="section-heading">
+        <div>
+            <p className="section-eyebrow">MY ACCOUNT</p>
+            <h1 className="section-title">Saved Addresses</h1>
+            <p className="section-description">
+                Manage your delivery addresses and choose where your orders should be delivered.
+            </p>
         </div>
-        {error && <div className="error">{error}</div>}
-        {
-            items.length ?(
-                items.map(
-                    (a)=>(
-                        <AddressCard 
-                        key={a._id} 
-                        a = {a} 
-                        select={fromCheckout}
-                        selecetThis={
-                            fromCheckout ?
-                            ()=>{
-                                setSelectedAddress(a);
-                                navigate(`/checkout/${outletId}`)
-                            }:undefined
-                        }
-                        remove= {remove}/>
-                    )
-                )
-            ):(
-                <EmptyState
-                title="No saved Address"
-                text="Add your first delivery Address"
-                >
-            <Link className="button primary" to="/profile/addaddress">
-            Add
+
+        {!fromCheckout && (
+            <Link className="primary-btn" to="/profile/addaddress">
+                Add Address
             </Link>
-                </EmptyState>
-            )
-        }
-    </section>
+        )}
+    </div>
+
+    {error && <div className="error">{error}</div>}
+
+    {
+        items.length ? (
+            <div className="address-list">
+                {
+                    items.map(
+                        (a) => (
+                            <AddressCard
+                                key={a._id}
+                                a={a}
+                                select={fromCheckout}
+                                selectThis={
+                                    fromCheckout
+                                        ? () => {
+                                            setSelectedAddress(a);
+                                            navigate(`/checkout/${outletId}`);
+                                        }
+                                        : undefined
+                                }
+                                remove={remove}
+                            />
+                        )
+                    )
+                }
+            </div>
+        ) : (
+            <EmptyState
+                title="No Saved Addresses"
+                text="You haven't added any delivery addresses yet. Add your first address to make ordering easier."
+            >
+                <Link className="primary-btn" to="/profile/addaddress">
+                    Add Address
+                </Link>
+            </EmptyState>
+        )
+    }
+</section>
   )
 }
 

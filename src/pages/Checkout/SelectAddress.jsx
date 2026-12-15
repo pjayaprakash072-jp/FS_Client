@@ -27,24 +27,42 @@ const SelectAdderss = () => {
 if(busy) return <Loader label="Loading Addresses"/>
   return (
     <section className="section">
-        <span className="eyebrow">DELIVERY</span>
-        <h1>Select address</h1>
+        <div className="section-heading">
+            <div>
+                <p className="section-eyebrow">DELIVERY</p>
+                <h1 className="section-title">Select Delivery Address</h1>
+                <p className="section-description">
+                    Choose where you would like your order to be delivered.
+                </p>
+            </div>
+        </div>
+
         {error && <div className="error">{error}</div>}
+
         {
-            addresses.length ?(
-                addresses.map(
-                    (a)=>(
-                        <AddressCard key={a._id} a={a} select/>
-                    )
-                )
-            ):(
+            addresses.length ? (
+                <div className="address-list">
+                    {
+                        addresses.map(
+                            (a) => (
+                                <AddressCard key={a._id} a={a} select />
+                            )
+                        )
+                    }
+                </div>
+            ) : (
                 <EmptyState
-                title="No Saved Addresses"
-                text="Add an address from your profile before placing an order"
+                    title="No Saved Addresses"
+                    text="Add an address from your profile before placing an order."
                 />
             )
         }
-        <Link className="button" to="/profile/addaddress">Add</Link>
+
+        <div className="empty-actions">
+            <Link className="primary-btn" to="/profile/addaddress">
+                Add Address
+            </Link>
+        </div>
     </section>
   )
 }

@@ -6,6 +6,7 @@ import { useState } from 'react';
 import userService from '../../services/userService';
 import { getErrorMessage } from '../../utils/api';
 import { toast } from 'sonner';
+import { ShoppingBag } from 'lucide-react';
 const Profile = () => {
     const {user,updateUser} = useAuth();
     const [edit,setEdit] = useState(false);
@@ -49,86 +50,105 @@ const Profile = () => {
         }
     }
   return (
-    <section className="section">
-        <div className="section-heading">
-            <div>
-                <p className="section-eyebrow">Account</p>
-                <h1 className="section-title">Profile</h1>
-                <p className="section-description">manage profile</p>
-            </div>
+<section className="section">
+    <div className="section-heading">
+        <div>
+            <p className="section-eyebrow">MY ACCOUNT</p>
+            <h1 className="section-title">Your Profile</h1>
+            <p className="section-description">
+                Manage your personal information, saved addresses and orders.
+            </p>
         </div>
-        <div className="profile-card">
-            <div className="details">
-                <div className="avatar">{(user?.name || "U")[0].toUpperCase()}</div>
-                <div>
-                    <h2>{user?.name || "FoodStack user"}</h2>
-                    <p>{user?.email || "No email"}</p>
-                </div>
-                <button className='button primary' onClick={()=>setEdit(!edit)}>
-                    {
-                        edit?(
-                            <X size={19}/>
-                        ):(
-                            <Pencil size={19}/>
-                        )
-                    }
-                </button>
+    </div>
+
+    <div className="profile-card">
+        <div className="details">
+            <div className="avatar">
+                {(user?.name || "U")[0].toUpperCase()}
             </div>
-            {
-                edit && (
-                    <form className="form grid-2" onSubmit={handleSubmit}>
-                        <label>
-                            Name
-                            <input 
-                            name='name'
+
+            <div>
+                <h2>{user?.name || "FoodStack User"}</h2>
+                <p>{user?.email || "No email available"}</p>
+            </div>
+
+            <button
+                className="button primary"
+                onClick={() => setEdit(!edit)}
+            >
+                {
+                    edit ? (
+                        <X size={19} />
+                    ) : (
+                        <Pencil size={19} />
+                    )
+                }
+            </button>
+        </div>
+
+        {
+            edit && (
+                <form className="form grid-2" onSubmit={handleSubmit}>
+                    <label>
+                        Name
+                        <input
+                            name="name"
                             value={form.name}
                             onChange={change}
-                            />
-                        </label>
-                        <label>
-                            Email
-                            <input 
-                            name='email'
+                        />
+                    </label>
+
+                    <label>
+                        Email
+                        <input
+                            name="email"
                             value={form.email}
                             disabled
                             onChange={change}
-                            />
-                        </label>
-                        <label>
-                            phone
-                            <input 
-                            name='phone'
+                        />
+                    </label>
+
+                    <label>
+                        Phone Number
+                        <input
+                            name="phone"
                             value={form.phone}
                             onChange={change}
-                            />
-                        </label>
-                        {/* <label>
-                            Image
-                            <input 
-                            type="file"
-                            name='profileImg'
-                            accept="image/*"
-                            disabled
-                            onChange={change}
-                            />
-                        </label> */}
-                    <button className="button primary submitbtn grid-span-2">{busy ? "Saving changes..." : "Save changes"}</button>
-                    </form>
-                )
-            }
+                        />
+                    </label>
+
+                    <button className="button primary submitbtn grid-span-2">
+                        {busy ? "Saving Changes..." : "Save Changes"}
+                    </button>
+                </form>
+            )
+        }
+    </div>
+
+    <div className="section-heading">
+        <div>
+            <p className="section-eyebrow">ACCOUNT SETTINGS</p>
+            <h2 className="section-title">Manage Your Account</h2>
+            <p className="section-description">
+                Access your saved information and previous orders.
+            </p>
         </div>
-        <div className="profile-links">
-            <Link to="/profile/addresses">
-                <MapPin size={19}/>
-                <span>Saved Addresses</span>
-                <ChevronRight/>
-            </Link>
-            <Link to="/orders">
-                <span>Order history</span>
-                <ChevronRight/>
-            </Link>
-        </div>
-    </section>
+    </div>
+
+    <div className="profile-links">
+        <Link to="/profile/addresses">
+            <MapPin size={19} />
+            <span>Saved Addresses</span>
+            <ChevronRight />
+        </Link>
+
+        <Link to="/orders">
+            <ShoppingBag size={19} />
+            <span>Order History</span>
+            <ChevronRight />
+        </Link>
+    </div>
+</section>
   )
 }
 

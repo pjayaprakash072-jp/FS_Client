@@ -1,4 +1,4 @@
-import { Menu, LogOut, UserCircle, ShoppingBag } from "lucide-react";
+import { Menu, UserCircle, ShoppingBag } from "lucide-react";
 // import SearchBar from "../Common/SearchBar";
 import { useAuth } from "../../context/useAuth";
 import { NavLink } from "react-router-dom";
@@ -16,96 +16,128 @@ import useOpenModal from './../../context/useOpenModal';
     // {to:"/orders",label:"Orders"}
   ]
 const Navbar = ({ openSidebar,dark,setDark }) => {
-  const { token, logout } = useAuth();
+  const { token } = useAuth();
   const { totalItems } = useCart();
   const {openLogin,openRegister,setOpenLogin,setOpenRegister,loginPage,registerPage} = useOpenModal();
 
 
   return (
-    <header className="navbar">
-      <div className="navbar-body">
-          <div className="navbar-start">
-            {token ? (
-              <button className="button primary" onClick={openSidebar}>
-                <Menu size={19} />
-              </button>
-            ) : (
-              <NavLink to="/">
-                <img src="/FS1.png" className="navbar-logo" />
-              </NavLink>
-            )}
-            <strong className="navbar-title">FoodStack</strong>
-          </div>
 
-          <div className="navbar-links">
-            <button 
-            onClick={()=>setDark(!dark)}
-            className="button">{dark? "☀️":"🌙"}</button>
-            {
-              userLinks.map(
-                ({to,label})=>(
-                  <NavLink
-                  key={to}
-                  to={to}
-                  className={({isActive})=> `navbar-link ${label === 'Cart' ? "cart-link": isActive? "navbar-link-active":""}`}
-                  >
-                    <span>{label}</span>
-                    {label ==='Cart'? <><ShoppingBag size={19} />{totalItems > 0 && <b>{totalItems}</b>}</>:""}
-                  </NavLink>
-                )
-              )
-            }
-          </div>
-          <div className="navbar-actions">
-            {token ? (
-              <>
-                <button className="navbar-user">
-                  <NavLink to="/profile">
-                    <UserCircle size={30} />
-                  </NavLink>
-                </button>
-                <button type="button" className="btn btn-logout " onClick={logout}>
-                  <LogOut size={19} />
-                  <span>logout</span>
-                </button>
-              </>
-            ) : (
-              <>
-                  <button className="btn btn-login" onClick={loginPage}>Login</button>
-                  <button className="btn btn-reg" onClick={registerPage}>Register</button>
-              </>
-            )}
-          </div>
-          <div className="md:hidden">
-            {
-              userLinks.map(
-                ({to,label})=>(
-                  <NavLink
-                  key={to}
-                  to={to}
-                  className={({isActive}) => isActive? "active":""}
-                  >
-                    <span>{label}</span>
-                  </NavLink>
-                )
-              )
-            }
-          </div>
-      </div>
+<header className="navbar">
+  <div className="navbar-body">
 
-      <Modal 
-        open={openLogin} 
-        close={()=>setOpenLogin(false)} 
-        title="Login">
-        <Login openReg = {registerPage}/>
-      </Modal>
-      <Modal 
-        open={openRegister} 
-        close={()=>setOpenRegister(false)} 
-        title="Register">
-        <Register openLog={loginPage}/>
-      </Modal>
-    </header>
+    {/* LEFT SECTION */}
+    <div className="navbar-start">
+      {token ? (
+        <button className="button primary" onClick={openSidebar}>
+          <Menu size={19} />
+        </button>
+      ) : (
+        <NavLink to="/">
+          <img src="/FS1.png" className="navbar-logo" alt="FoodStack" />
+        </NavLink>
+      )}
+
+      <strong className="navbar-title">FoodStack</strong>
+    </div>
+
+    {/* CENTER NAVIGATION */}
+    <div className="navbar-links">
+      {userLinks
+        .filter(({ label }) => label !== "Cart")
+        .map(({ to, label }) => (
+          <NavLink
+            key={to}
+            to={to}
+            className={({ isActive }) =>
+              `navbar-link ${isActive ? "navbar-link-active" : ""}`
+            }
+          >
+            {label}
+          </NavLink>
+        ))}
+    </div>
+
+    {/* RIGHT ACTIONS */}
+    <div className="navbar-actions">
+
+        {
+          !token && 
+            <button
+              onClick={() => setDark(!dark)}
+              className="button theme-toggle"
+              aria-label="Toggle theme"
+            >
+              {dark ? "☀️" : "🌙"}
+            </button>
+        }
+
+      <NavLink to="/cart" className="navbar-cart">
+        <ShoppingBag size={21} />
+        <span className="cart-text">Cart</span>
+
+        {totalItems > 0 && (
+          <b className="cart-count">{totalItems}</b>
+        )}
+      </NavLink>
+
+      {/* AUTHENTICATION ACTIONS */}
+      {token ? (
+        <NavLink to="/profile" className="navbar-user">
+          <UserCircle size={29} />
+        </NavLink>
+      ) : (
+        <>
+          <button className="btn btn-login" onClick={loginPage}>
+            Login
+          </button>
+
+          <button className="btn btn-reg" onClick={registerPage}>
+            Register
+          </button>
+        </>
+      )}
+    </div>
+
+    {/* MOBILE NAVIGATION */}
+    <div className="mobile-navbar">
+
+      {userLinks
+        .filter(({ label }) => label !== "Cart")
+        .map(({ to, label }) => (
+          <NavLink
+            key={to}
+            to={to}
+            className={({ isActive }) =>
+              isActive ? "active" : ""
+            }
+          >
+            {label}
+          </NavLink>
+        ))}
+    </div>
+
+  </div>
+
+  {/* MODALS */}
+  <Modal
+    open={openLogin}
+    close={() => setOpenLogin(false)}
+    title="Login"
+  >
+    <Login openReg={registerPage} />
+  </Modal>
+
+  <Modal
+    open={openRegister}
+    close={() => setOpenRegister(false)}
+    title="Register"
+  >
+    <Register openLog={loginPage} />
+  </Modal>
+</header>
+
+
   );
 };
 

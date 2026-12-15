@@ -29,33 +29,36 @@ const Menu = () => {
 
     if(busy) return <Loader label = "Loading Menu"/>
   return (
-    <section className="section">
-        <header className="section-header">
-            <div>
-                <p className="section-eyebrow">Menu</p>
-                <h1 className="section-title">Waht would you like ?</h1>
-                <p className="section-description">Explore items</p>
-            </div>
-        </header>
-        {
-            items.length ?(
-                <div className="menuItem-grid">
-                    {
-                        items.map(
-                            (x)=>(
-                                <MenuItemCard key ={x._id} menuItem = {x}/>
-                            )
+<section className="section">
+    <div className="section-heading">
+        <div>
+            <p className="section-eyebrow">EXPLORE MENU</p>
+            <h1 className="section-title">What Would You Like?</h1>
+            <p className="section-description">
+                Explore our delicious menu and find something you love.
+            </p>
+        </div>
+    </div>
+
+    {
+        items.length ? (
+            <div className="menuItem-grid">
+                {
+                    items.map(
+                        (x) => (
+                            <MenuItemCard key={x._id} menuItem={x} />
                         )
-                    }
-                </div>
-            ):(
-                <EmptyState 
-                title="Menu is empty"
-                text="This Outlet has not added menu items yer"
-                />
-            )
-        }
-    </section>
+                    )
+                }
+            </div>
+        ) : (
+            <EmptyState
+                title="Menu is Empty"
+                text="This outlet has not added any menu items yet."
+            />
+        )
+    }
+</section>
   )
 }
 

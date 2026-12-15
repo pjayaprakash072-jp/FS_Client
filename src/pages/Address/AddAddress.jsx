@@ -125,55 +125,94 @@ const AddAddress = () => {
     }
   };
   return (
-    <section className="section">
-      <header className="section-header">
+<section className="section">
+    <div className="section-heading">
         <div>
-          <p className="section-eyebrow">Profile</p>
-          <h1 className="section-title">Add Address</h1>
-          <p className="section-description">Manage profile</p>
+            <p className="section-eyebrow">MY ACCOUNT</p>
+            <h1 className="section-title">Add Delivery Address</h1>
+            <p className="section-description">
+                Save your delivery location to make ordering your favourite food easier.
+            </p>
         </div>
-      </header>
-      {error && <div className="error">{error}</div>}
-      <div className="location-choose">
+    </div>
+
+    {error && <div className="error">{error}</div>}
+
+    <div className="location-choose">
+        <div className="section-heading">
+            <div>
+                <p className="section-eyebrow">CHOOSE LOCATION</p>
+                <h2 className="section-title">Set Your Delivery Location</h2>
+                <p className="section-description">
+                    Use your current location or select your preferred location on the map.
+                </p>
+            </div>
+        </div>
+
         <button
-          className="button primary full"
-          type="button"
-          disabled={locationLoading}
-          onClick={handleUseCurrentLocation}
+            className="button primary full"
+            type="button"
+            disabled={locationLoading}
+            onClick={handleUseCurrentLocation}
         >
-          {locationLoading ? "Getting Location..." : "📍 Use Current Location"}
+            {locationLoading ? "Getting Location..." : "📍 Use Current Location"}
         </button>
+
         <button
-          className="button primary full"
-          type="button"
-          onClick={() => setShowMap(true)}
+            className="button primary full"
+            type="button"
+            onClick={() => setShowMap(true)}
         >
-          Select on Map
+            Select on Map
         </button>
-      </div>
-      {form.latitude != null && form.longitude != null && (
+    </div>
+
+    {form.latitude != null && form.longitude != null && (
         <div className="location-top">
-          <p>
-            <strong>Selected Location</strong>
-          </p>
-          <p>latitude: {form.latitude.toFixed(6)}</p>
-          <p>longitude: {form.longitude.toFixed(6)}</p>
+            <p className="section-eyebrow">SELECTED LOCATION</p>
+            <p>
+                <strong>Latitude:</strong> {form.latitude.toFixed(6)}
+            </p>
+            <p>
+                <strong>Longitude:</strong> {form.longitude.toFixed(6)}
+            </p>
         </div>
-      )}
-      {showMap ? (
+    )}
+
+    {showMap ? (
         <LocationPicker
-          initialLocation={
-            form.latitude != null && form.longitude != null
-              ? { latitude: form.latitude, longitude: form.longitude }
-              : null
-          }
-          onSelect={handleMapLocation}
-          onClose={() => setShowMap(false)}
+            initialLocation={
+                form.latitude != null && form.longitude != null
+                    ? {
+                        latitude: form.latitude,
+                        longitude: form.longitude
+                    }
+                    : null
+            }
+            onSelect={handleMapLocation}
+            onClose={() => setShowMap(false)}
         />
-      ) : (
-        <AddressForm form={form} change={change} submit={submit} busy={busy} />
-      )}
-    </section>
+    ) : (
+        <div className="address-form-section">
+            <div className="section-heading">
+                <div>
+                    <p className="section-eyebrow">DELIVERY DETAILS</p>
+                    <h2 className="section-title">Address Information</h2>
+                    <p className="section-description">
+                        Enter your details so we can deliver your order to the right place.
+                    </p>
+                </div>
+            </div>
+
+            <AddressForm
+                form={form}
+                change={change}
+                submit={submit}
+                busy={busy}
+            />
+        </div>
+    )}
+</section>
   );
 };
 

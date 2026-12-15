@@ -59,7 +59,12 @@ APP LAYOUT
 /* ====================================================
 NAVBAR
 ==================================================== */
-.navbar{
+
+/* ====================================================
+   NAVBAR
+==================================================== */
+
+.navbar {
   @apply sticky top-0 z-40 w-full
   border-b border-border
   bg-white/95 text-text-primary
@@ -67,139 +72,229 @@ NAVBAR
   transition-colors duration-300
   dark:border-d-border
   dark:bg-slate-950/95
-  dark:text-white
+  dark:text-white;
 }
-.navbar-body{
+
+.navbar-body {
   @apply mx-auto flex min-h-16
   w-full items-center justify-between
-  gap-3 px-3
-  sm:px-5 lg:px-8
+  gap-4 px-3 sm:px-5 lg:px-8;
 }
-.navbar-start{
-  @apply flex shrink-0 items-center gap-2.5
+
+/* ====================================================
+   BRAND
+==================================================== */
+
+.navbar-start {
+  @apply flex shrink-0 items-center gap-2.5;
 }
-.navbar-logo{
+
+.navbar-logo {
   @apply h-10 w-10 shrink-0
-  rounded-xl object-contain
+  rounded-xl object-contain;
 }
-.navbar-title{
-  @apply truncate text-base 
+
+.navbar-title {
+  @apply truncate text-base
   font-extrabold tracking-tight
   text-primary
   dark:text-indigo-400
-  sm:text-lg
+  sm:text-lg;
 }
-.navbar-links{
-  @apply hidden md:flex items-center gap-1;
+
+/* ====================================================
+   DESKTOP NAVIGATION
+==================================================== */
+
+.navbar-links {
+  @apply hidden md:flex
+  flex-1 items-center justify-center gap-1;
 }
-.navbar-link{
-  @apply relative inline-flex
-  items-center justify-center
-  gap-2 rounded-xl 
-  px-3 py-2.5
+
+.navbar-link {
+  @apply inline-flex items-center justify-center
+  rounded-xl px-3 py-2.5
   text-sm font-semibold
-  text-text-secondary 
+  text-text-secondary
   transition-all duration-200
   hover:bg-orange-50
   hover:text-orange-600
   dark:hover:bg-orange-500/10
-  dark:hover:text-orange-400
+  dark:hover:text-orange-400;
 }
-.navbar-link-active{
+
+.navbar-link-active {
   @apply bg-primary/10 text-primary
   dark:bg-indigo-500/15
-  dark:text-indigo-400
+  dark:text-indigo-400;
 }
-.cart-link{
-  @apply inline-flex items-center gap-2
+
+/* ====================================================
+   THEME TOGGLE
+==================================================== */
+
+.theme-toggle {
+  @apply grid h-10 w-10 shrink-0
+  place-items-center rounded-xl
+  border border-border
+  bg-background
+  text-base
+  transition-all duration-200
+  hover:bg-orange-50
+  hover:text-orange-600
+  dark:border-d-border
+  dark:bg-slate-900
+  dark:hover:bg-orange-500/10;
 }
-.cart-link b{
+
+/* ====================================================
+   NAVBAR ACTIONS
+==================================================== */
+
+.navbar-actions {
+  @apply flex shrink-0
+  items-center justify-end gap-2;
+}
+
+/* ====================================================
+   CART BUTTON
+==================================================== */
+
+.navbar-cart {
+  @apply relative inline-flex
+  h-10 items-center justify-center
+  gap-2 rounded-xl
+  border border-orange-200
+  bg-orange-50 px-3
+  text-sm font-bold
+  text-orange-600
+  transition-all duration-200
+  hover:-translate-y-0.5
+  hover:bg-orange-100
+  hover:shadow-md
+  active:scale-95
+  dark:border-orange-500/20
+  dark:bg-orange-500/10
+  dark:text-orange-400
+  dark:hover:bg-orange-500/20;
+}
+
+.cart-text {
+  @apply hidden sm:inline;
+}
+
+.cart-count {
   @apply grid h-5 min-w-5
   place-items-center rounded-full
-  bg-orange-500 px-1
-  text-[10px] font-bold
-  text-white
+  bg-orange-600 px-1
+  text-[10px] font-extrabold
+  text-white;
 }
-.navbar-actions{
-  @apply flex shrink-0 items-center justify-between gap-1
+
+.navbar-cart .cart-count {
+  @apply absolute -right-1.5 -top-1.5;
 }
-.navbar-user{
+
+/* ====================================================
+   PROFILE
+==================================================== */
+
+.navbar-user {
   @apply grid h-10 w-10
-  place-items-center rounded-xl
+  shrink-0 place-items-center
+  rounded-xl
   text-text-secondary
   transition-all duration-200
-  hover:bg-background hover:text-primary
+  hover:bg-background
+  hover:text-primary
   dark:text-slate-400
   dark:hover:bg-slate-800
-  dark:hover:text-indigo-400
+  dark:hover:text-indigo-400;
 }
-.navbar-user a{
-  @apply grid place-items-center
-}
-.btn{
+
+/* ====================================================
+   LOGIN / REGISTER
+==================================================== */
+
+.btn {
   @apply inline-flex items-center
   justify-center gap-2
   rounded-xl px-3 py-2.5
   text-sm font-semibold
   transition-all duration-200
-  active:scale-95
+  active:scale-95;
 }
 
-.btn-login{
+.btn-login {
   @apply text-text-secondary
-  hover:bg-background hover:text-primary
+  hover:bg-background
+  hover:text-primary
   dark:text-slate-300
   dark:hover:bg-slate-800
-  dark:hover:text-white
+  dark:hover:text-white;
 }
-.btn-reg{
-  @apply bg-primary
-  text-white shadow-sm
+
+.btn-reg {
+  @apply bg-primary text-white
+  shadow-sm
   hover:bg-primary-hover
-  hover:shadow-md
+  hover:shadow-md;
 }
-.btn-logout{
-  @apply inline-flex items-center gap-2
-  rounded-xl px-3 py-2.5
-  text-sm font-semibold
-  text-text-secondary
-  transition-all duration-200
-  hover:bg-red-50 hover:text-red-600
-  dark:text-slate-400
-  dark:hover:bg-red-500/10
-  dark:hover:text-red-400
-}
-.btn-logout span{
-  @apply hidden sm:inline
-}
-.navbar-body > .md\:hidden{
+
+/* ====================================================
+   MOBILE NAVIGATION
+==================================================== */
+
+.mobile-navbar {
   @apply hidden;
 }
-@media (max-width:767px){
-  .navbar-body{
+
+@media (max-width: 767px) {
+
+  .navbar-body {
     @apply flex-wrap gap-2 py-2;
   }
-  .navbar-start{
+
+  .navbar-start {
     @apply flex-1;
   }
-  .navbar-body > .md\:hidden{
+
+  .navbar-links {
+    @apply hidden;
+  }
+
+  .navbar-actions {
+    @apply gap-1;
+  }
+
+  .navbar-actions .navbar-cart {
+    @apply h-9 px-2.5;
+  }
+
+  .navbar-actions .navbar-user {
+    @apply h-9 w-9;
+  }
+
+  .mobile-navbar {
     @apply flex w-full
     items-center gap-1
     overflow-x-auto
     border-t border-border
     pt-2 pb-1
     dark:border-d-border;
-    scrollbar-width:none;
+
+    scrollbar-width: none;
   }
-  .navbar-body> .md\hidden::-webkit-scrollbar{
-    display:none;
+
+  .mobile-navbar::-webkit-scrollbar {
+    display: none;
   }
-  /* .md:hidden is a class in the Navbar.jsx , we use \ to treat : this as class
-  .md\:hidden is the class selector */
-  .navbar-body> .md\:hidden a{
+
+  .mobile-navbar a {
     @apply inline-flex shrink-0
     items-center justify-center
-    rounded-lg px-3 py-2
+    gap-1.5 rounded-lg
+    px-3 py-2
     text-xs font-semibold
     text-text-secondary
     transition-colors
@@ -207,29 +302,61 @@ NAVBAR
     hover:text-orange-600
     dark:text-slate-400
     dark:hover:bg-orange-500/10
-    dark:hover:text-orange-400
+    dark:hover:text-orange-400;
   }
-  .navbar-body> .md\:hidden a.active{
+
+  .mobile-navbar a.active {
     @apply bg-primary/10
     text-primary
     dark:bg-indigo-500/15
-    dark:text-indigo-400
+    dark:text-indigo-400;
+  }
+
+  .mobile-navbar .mobile-cart {
+    @apply relative text-orange-600
+    dark:text-orange-400;
+  }
+
+  .mobile-cart .cart-count {
+    @apply ml-1;
   }
 }
-@media(max-width: 380px){
-  .navbar-body{
-    @apply px-2;
+
+/* ====================================================
+   EXTRA SMALL DEVICES
+==================================================== */
+
+@media (max-width: 380px) {
+
+  .navbar-body {
+    @apply gap-1 px-2;
   }
-  .navbar-title{
+
+  .navbar-title {
     @apply text-sm;
   }
-  .navbar-logo{
+
+  .navbar-logo {
     @apply h-9 w-9;
   }
-  .btn{
+
+  .navbar-actions {
+    @apply gap-0.5;
+  }
+
+  .navbar-actions .navbar-cart {
+    @apply px-2;
+  }
+
+  .navbar-actions .navbar-user {
+    @apply h-8 w-8;
+  }
+
+  .btn {
     @apply px-2 py-2 text-xs;
   }
 }
+
 
 /* =========================================
   SEARCH BAR
@@ -1551,3 +1678,5 @@ AUTH FORM
     overflow-wrap:anywhere;
   }
 }
+
+

@@ -25,39 +25,47 @@ const Orders = () => {
     )
     if(busy) return <Loader label="Loading orders"/>
   return (
-    <section className="section">
-        <span className="eyebrow">HISTORY</span>
-        <h1>Your orders</h1>
-        {
-            orders.length?(
-                <div className="order-list">
-                    {
-                        orders.map(
-                            (o)=>(
-                                <Link 
+<section className="section">
+    <div className="section-heading">
+        <div>
+            <p className="section-eyebrow">ORDER HISTORY</p>
+            <h1 className="section-title">Your Orders</h1>
+            <p className="section-description">
+                Track your orders and view your previous purchases.
+            </p>
+        </div>
+    </div>
+
+    {
+        orders.length ? (
+            <div className="order-list">
+                {
+                    orders.map(
+                        (o) => (
+                            <Link
                                 className="order-card"
-                                // to={`/order/${o._id}`}
                                 to={`/trackorder/${o._id}`}
                                 key={o._id}
-                                >
-                                    <div>
-                                        <b>Order #{String(o._id).slice(-6)}</b>
-                                        <p>{o.orderStatus || "placed"}</p>
-                                    </div>
-                                    <strong>{o.totalAmount}</strong>
-                                </Link>
-                            )
+                            >
+                                <div>
+                                    <b>Order #{String(o._id).slice(-6)}</b>
+                                    <p>{o.orderStatus || "placed"}</p>
+                                </div>
+
+                                <strong>₹{o.totalAmount.toFixed(2)}</strong>
+                            </Link>
                         )
-                    }
-                </div>
-                ):(
-                    <EmptyState
-                    title="No orders yer"
-                    text="Your orders will appear here."
-                    />
-                )
-        }
-    </section>
+                    )
+                }
+            </div>
+        ) : (
+            <EmptyState
+                title="No Orders Yet"
+                text="Your orders will appear here once you place your first order."
+            />
+        )
+    }
+</section>
   )
 }
 

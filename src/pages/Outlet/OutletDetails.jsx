@@ -5,7 +5,7 @@ import { getErrorMessage } from "../../utils/api";
 import Loader from "../../components/Common/Loader";
 import { ArrowLeft, Clock3, MapPin, Star } from "lucide-react";
 import {toast} from "sonner"
-
+import { ArrowRight } from "lucide-react";
 
 
 const OutletDetails = () => {
@@ -30,36 +30,56 @@ const OutletDetails = () => {
     if(busy) return <Loader label="Getting outlet"/>
     const image = outlet.image?.url
   return (
-    <section className="section">
-        <Link to="/outlets" className="back-link"><ArrowLeft size={17}/>Outlets</Link>
-        {/* {error && <div className="error">{error}</div>} */}
-        <div className="outlet-detail">
-            {
-                image ? (
-                    <img src={image} alt={outlet.name} />
-                ):(
-                    <div className="detail-placeholder">🍽️</div>
-                )
-            }
-            <div>
-                <span className="eyebrow">OUTLET</span>
-                <h1>{outlet.name}</h1>
-                <p>{outlet.description  || "Great food, freshly prepared."}</p>
-                <div className="detail-meta">
-                    <span>
-                        <Star size={16}/> {outlet.rating || "4.2*"}
-                    </span>
-                    <span>
-                        <Clock3 size={16}/> {outlet.deliveryTime || "25-35*"}
-                    </span>
-                    <span>
-                        <MapPin size={16} />{outlet.city || "Nearby"}
-                    </span>
+<section className="section">
+    <Link to="/outlets" className="back-link">
+        <ArrowLeft size={17} />
+        Outlets
+    </Link>
+
+    <div className="outlet-detail">
+        {
+            image ? (
+                <img src={image} alt={outlet.name} />
+            ) : (
+                <div className="detail-placeholder">🍽️</div>
+            )
+        }
+
+        <div>
+            <div className="section-heading">
+                <div>
+                    <p className="section-eyebrow">EXPLORE OUTLET</p>
+                    <h1 className="section-title">{outlet.name}</h1>
+                    <p className="section-description">
+                        {outlet.description || "Great food, freshly prepared with care."}
+                    </p>
                 </div>
-                <Link className="button primary" to={`/menu?outlet=${id}`}>view Menu</Link>
             </div>
+
+            <div className="detail-meta">
+                <span>
+                    <Star size={16} />
+                    {outlet.rating || "4.2"}
+                </span>
+
+                <span>
+                    <Clock3 size={16} />
+                    {outlet.deliveryTime || "25-35 min"}
+                </span>
+
+                <span>
+                    <MapPin size={16} />
+                    {outlet.city || "Nearby"}
+                </span>
+            </div>
+
+            <Link className="primary-btn" to={`/menu?outlet=${id}`}>
+                Explore Menu
+                <ArrowRight size={17} />
+            </Link>
         </div>
-    </section>
+    </div>
+</section>
   )
 }
 

@@ -7,6 +7,7 @@ import { getErrorMessage } from '../../utils/api';
 import orderService from '../../services/orderService';
 import paymentService from '../../services/paymentService';
 import { useRazorpay } from 'react-razorpay';
+import { ArrowRight } from 'lucide-react';
 const Checkout = () => {
     const {outletId} = useParams();
     const {getItemsByOutlet,clearOutletcart} = useCart();
@@ -153,33 +154,91 @@ const Checkout = () => {
         }
     }
     return (
-    <section className="section">
-        <span className="eyebrow">CHECKOUT</span>
-        <h1>complete your order</h1>
-        {error && <div className='error'>{error}</div>}
-        <div className="checkout-cards">
-            <Link to={`/profile/addresses?form=checkout&outletId=${outletId}`} className="choice-card">
-            <MapPin/>
-            <div>
-                <h3>Delivery address</h3>
-                <p>{ selectedAddress? `${selectedAddress.label}, ${selectedAddress.fullName}, ${selectedAddress.phone}`:"Choose where your order should be delivered"}</p>
-            </div>
-            </Link>
-            <Link to={`/payment?outletId=${outletId}`} className="choice-card">
-            <CreditCard/>
-            <div>
-                <h3>Paymet</h3>
-                <p>{selectedPayment.method?`${selectedPayment.method}`:"Choose a payment method."} Current total:{total.toFixed(2)}</p>
-            </div>
-            </Link>
+<section className="section">
+    <div className="section-heading">
+        <div>
+            <p className="section-eyebrow">YOUR ORDER</p>
+            <h1 className="section-title">Complete Your Order</h1>
+            <p className="section-description">
+                Review your delivery address and payment details before placing your order.
+            </p>
         </div>
-        <button className={`button ${(!selectedAddress || !selectedPayment)?"disabled":"primary"} submitbtn`} 
-        disabled={!selectedAddress || !selectedPayment?.method || !items.length}
-        onClick={handlecheckout}
-        >{
-            selectedPayment.method == "UPI" && selectedPayment.status !== "paid" ? `pay₹${total.toFixed(2)}`:"Place Order"
-        }</button>
-    </section>
+    </div>
+
+    {error && <div className="error">{error}</div>}
+
+    <div className="checkout">
+        <div className="checkout-cards">
+
+            <Link
+                to={`/profile/addresses?form=checkout&outletId=${outletId}`}
+                className="choice-card"
+            >
+                <MapPin />
+
+                <div>
+                    <h3>Delivery Address</h3>
+                    <p>
+                        {selectedAddress
+                            ? `${selectedAddress.label}, ${selectedAddress.fullName}, ${selectedAddress.phone}`
+                            : "Choose where your order should be delivered"}
+                    </p>
+                </div>
+
+                <ArrowRight />
+            </Link>
+
+            <Link
+                to={`/payment?outletId=${outletId}`}
+                className="choice-card"
+            >
+                <CreditCard />
+
+                <div>
+                    <h3>Payment Method</h3>
+                    <p>
+                        {selectedPayment.method
+                            ? selectedPayment.method
+                            : "Choose a payment method."}
+                    </p>
+                </div>
+
+                <ArrowRight />
+            </Link>
+
+        </div>
+
+        <div className="summary">
+            <h2>Bill Details</h2>
+
+            <div>
+                <span>Order Total</span>
+                <b>₹{total.toFixed(2)}</b>
+            </div>
+
+            <button
+                className={`button ${
+                    (!selectedAddress || !selectedPayment?.method)
+                        ? "disabled"
+                        : "primary"
+                } full submitbtn`}
+                disabled={
+                    !selectedAddress ||
+                    !selectedPayment?.method ||
+                    !items.length
+                }
+                onClick={handlecheckout}
+            >
+                {selectedPayment.method === "UPI" &&
+                selectedPayment.status !== "paid"
+                    ? `Pay ₹${total.toFixed(2)}`
+                    : "Place Order"}
+
+                <ArrowRight />
+            </button>
+        </div>
+    </div>
+</section>
   )
 }
 

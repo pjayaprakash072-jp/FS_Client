@@ -1,5 +1,5 @@
 
-import { ArrowRight, ShoppingBag } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { useCart } from './../../context/useCart';
 import EmptyState from '../../components/Common/EmptyState';
@@ -23,91 +23,89 @@ const Cart = () => {
         )
     }
   return (
-    <section className="section">
-        <div className="section-heading">
-            <div>
-                <p className="section-eyebrow">YOUR ORDER</p>
-                <h1 className='section-title'>Cart</h1>
-                <p className="section-description">Add your favourate itmes to cart</p>
-            </div>
+<section className="section">
+    <div className="section-heading">
+        <div>
+            <p className="section-eyebrow">YOUR ORDER</p>
+            <h1 className="section-title">Your Shopping Cart</h1>
+            <p className="section-description">
+                Review your selected items and get ready to enjoy your favourite food.
+            </p>
         </div>
-            {
-                Object.values(groupedItems).map(
-                    (group)=>{
-                        const deliveryFee = group.subTotal > 0 ? 40:0;
-                        const total = group.subTotal + deliveryFee;
-                        const outletId = typeof group.outlet === "object"?group.outlet._id : group.outlet;
-                        const outletName = typeof group.outlet === "object"? group.outlet.name : "Outlet"
-                        return (
-                            <div className='cart' key={outletId}>
-                                <h2>{outletName}</h2>
-                                <div className="cart-layout" >
-                                    <div>
+    </div>
 
-                                        {
-                                            group.items.map(
-                                                (item)=>(
-                                                    <CartItem key={item._id} item={item}/>
-                                                )
-                                            )
-                                        }
-                                    </div>
-                                    <div className="summary">
-                                        <div>
-                                            <span>SubTotal</span>
-                                            <b>{group.subTotal.toFixed(2)}</b>
-                                        </div>
-                                        <div>
-                                            <span>Delivery Fee</span>
-                                            <b>₹{deliveryFee.toFixed(2)}</b>
-                                        </div>
-                                        <div>
-                                            <span>Total</span>
-                                            <b>₹{total.toFixed(2)}</b>
-                                        </div>
-                                        <Link className="button primary full" to={`/checkout/${outletId}`}>
-                                        Proceed to Checkout
-                                        <ArrowRight/>
-                                        </Link>
-                                    </div>
-                                </div>
+    {
+        Object.values(groupedItems).map(
+            (group) => {
+                const deliveryFee = group.subTotal > 0 ? 40 : 0;
+                const total = group.subTotal + deliveryFee;
+                const outletId = typeof group.outlet === "object"
+                    ? group.outlet._id
+                    : group.outlet;
+                const outletName = typeof group.outlet === "object"
+                    ? group.outlet.name
+                    : "Outlet";
+
+                return (
+                    <div className="cart" key={outletId}>
+                        <div className="section-heading">
+                            <div>
+                                <p className="section-eyebrow">ORDER FROM</p>
+                                <h2 className="section-title">{outletName}</h2>
+                                <p className="section-description">
+                                    Review your items from this outlet.
+                                </p>
                             </div>
-                        )
-                    }
-                )
+                        </div>
+
+                        <div className="cart-layout">
+                            <div>
+                                {
+                                    group.items.map(
+                                        (item) => (
+                                            <CartItem
+                                                key={item._id}
+                                                item={item}
+                                            />
+                                        )
+                                    )
+                                }
+                            </div>
+
+                            <div className="summary">
+                                <h2>Bill Details</h2>
+
+                                <div>
+                                    <span>Subtotal</span>
+                                    <b>₹{group.subTotal.toFixed(2)}</b>
+                                </div>
+
+                                <div>
+                                    <span>Delivery Fee</span>
+                                    <b>₹{deliveryFee.toFixed(2)}</b>
+                                </div>
+
+                                <div>
+                                    <span>Total Amount</span>
+                                    <b>₹{total.toFixed(2)}</b>
+                                </div>
+
+                                <Link
+                                    className="button primary full"
+                                    to={`/checkout/${outletId}`}
+                                >
+                                    Proceed to Checkout
+                                    <ArrowRight />
+                                </Link>
+                            </div>
+                        </div>
+                    </div>
+                );
             }
-    </section>
+        )
+    }
+</section>
   )
 }
 
 export default Cart
-                {/* <div>
-                        {
-                            items.map(
-                                (x)=>(
-                                    <CartItem key={x._id} item={x}/>
-                                )
-                            )
-                        }
-                    </div>
-                    <aside className="summary">
-                        <h2>Bill details</h2>
-                        <div>
-                            <span>subtotal</span>
-                            <b>{subTotal.toFixed(2)}</b>
-                        </div>
-                        <div>
-                            <span>Delivery fee</span>
-                            <b>{deliveryFee.toFixed(2)}</b>
-                        </div>
-                        <hr />
-                        <div>
-                            <span className='total'>Total</span>
-                            <b>{total.toFixed(2)}</b>
-                        </div>
-                        <button className="button primary full">
-                            <Link  to="/checkout" className='link'>
-                        Proceed to checkout <ArrowRight size={17}/>
-                        </Link>
-                        </button>
-                    </aside> */}

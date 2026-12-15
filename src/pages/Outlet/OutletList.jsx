@@ -34,48 +34,50 @@ const OutletList = ({compact}) => {
 
     if(busy) return <Loader label = "Findign Outlets..."/>
   return (
-    <section className={compact? "":"section"}>
-        {
-            !compact && (
-                <header className="section-header">
-                    <div>
-                        <p className="section-eyebrow">EXPLORE</p>
-                        <h1 className="section-title">Outlets</h1>
-                        <p className="section-description">Explore outlets</p>
-                    </div>
-                </header>
-            )
-        }
-        {
-            !compact && (
-                <SearchBar
+<section className={compact ? "" : "section"}>
+    {
+        !compact && (
+            <div className="section-heading">
+                <div>
+                    <p className="section-eyebrow">EXPLORE FOOD</p>
+                    <h1 className="section-title">Discover Outlets</h1>
+                    <p className="section-description">
+                        Find your favourite outlets and explore delicious food near you.
+                    </p>
+                </div>
+            </div>
+        )
+    }
+
+    {
+        !compact && (
+            <SearchBar
                 value={search}
                 onChange={setSearch}
-                placeholder="Search Outlets..."
-                />
-            )
-        }
-        {
-            filtered.length ? (
-                <div className="outlet-grid">
-                    {
-                        (
-                            compact? filtered.slice(0,4) : filtered 
-                        ).map(
-                            (o)=>(
-                                <OutletCard key={o._id} outlet = {o}/>
-                            )
+                placeholder="Search outlets..."
+            />
+        )
+    }
+
+    {
+        filtered.length ? (
+            <div className="outlet-grid">
+                {
+                    (compact ? filtered.slice(0, 4) : filtered).map(
+                        (o) => (
+                            <OutletCard key={o._id} outlet={o} />
                         )
-                    }
-                </div>
-            ):(
-                <EmptyState
-                title = "No Outlets found"
-                text = "Try a different Search"
-                />
-            )
-        }
-    </section>
+                    )
+                }
+            </div>
+        ) : (
+            <EmptyState
+                title="No Outlets Found"
+                text="We couldn't find any outlets matching your search. Try a different search."
+            />
+        )
+    }
+</section>
   )
 }
 
