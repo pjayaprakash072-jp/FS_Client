@@ -21,7 +21,7 @@ const CartItem = ({item}) => {
             </button>
         </div>
         <strong>₹{price * item.quantity}</strong>
-        <button className="icon-btn danger" onClick={()=>removeItem(id)}>
+        <button type="button" className="icon-btn danger" onClick={()=>removeItem(id)}>
             <Trash2 size={17}/>
         </button>
     </div>

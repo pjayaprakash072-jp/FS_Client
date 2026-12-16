@@ -3172,3 +3172,452 @@ AUTH FORM
     @apply text-sm;
   }
 }
+/* ========================================
+   ORDER HISTORY
+======================================== */
+
+.order-list {
+  @apply mt-6 grid grid-cols-1 gap-4;
+}
+
+.order-card {
+  @apply flex items-center justify-between gap-4
+    rounded-xl border border-border bg-surface p-5
+    shadow-sm transition-all duration-200
+    hover:-translate-y-0.5 hover:border-indigo-300 hover:shadow-md
+    dark:border-d-border dark:bg-d-surface
+    dark:hover:border-indigo-500/40;
+}
+
+/* Order information */
+.order-card > div {
+  @apply min-w-0 flex-1;
+}
+
+.order-card b {
+  @apply text-sm font-bold text-text-primary
+    dark:text-white;
+}
+
+.order-card p {
+  @apply mt-2 inline-flex rounded-full
+    bg-indigo-50 px-3 py-1 text-xs font-semibold
+    capitalize text-indigo-700
+    dark:bg-indigo-500/10 dark:text-indigo-400;
+}
+
+/* Order amount */
+.order-card > strong {
+  @apply whitespace-nowrap text-base font-extrabold
+    text-primary dark:text-indigo-400;
+}
+
+/* ========================================
+   MOBILE
+======================================== */
+
+@media (max-width: 640px) {
+  .order-list {
+    @apply mt-4 gap-3;
+  }
+
+  .order-card {
+    @apply rounded-lg p-4;
+  }
+
+  .order-card b {
+    @apply text-xs;
+  }
+
+  .order-card p {
+    @apply mt-1.5 px-2.5 py-1 text-[10px];
+  }
+
+  .order-card > strong {
+    @apply text-sm;
+  }
+}
+/* ========================================
+   ORDER TRACKING LAYOUT
+======================================== */
+
+.order-tracking-layout {
+  @apply grid grid-cols-1 items-start gap-6
+    lg:grid-cols-[1fr_340px];
+  margin-top: 1.5rem;
+}
+
+.order-details {
+  @apply flex min-w-0 flex-col gap-5;
+}
+
+.order-tracking-sidebar {
+  @apply flex flex-col gap-4;
+}
+
+/* ========================================
+   TRACKING CARDS
+======================================== */
+
+.tracking-card {
+  @apply rounded-2xl border border-border
+    bg-surface p-5 shadow-sm
+    dark:border-d-border dark:bg-d-surface;
+}
+
+.tracking-card h2 {
+  @apply mb-4 text-lg font-extrabold
+    text-text-primary dark:text-white;
+}
+
+.tracking-card h3 {
+  @apply text-sm font-bold text-text-primary
+    dark:text-white;
+}
+
+.tracking-card p {
+  @apply text-sm leading-6 text-text-secondary
+    dark:text-text-dsecondary;
+}
+
+.tracking-card .section-eyebrow {
+  @apply mb-2;
+}
+
+/* Order information */
+.tracking-card > div:first-child h2 {
+  @apply mb-1 text-xl;
+}
+
+.tracking-card > div:first-child p {
+  @apply text-xs;
+}
+
+/* Status information */
+.tracking-card > div:not(:first-child) {
+  @apply mt-4 flex flex-wrap items-center
+    justify-between gap-3 border-t border-border
+    pt-4 dark:border-d-border;
+}
+
+.tracking-card > div > span {
+  @apply text-sm font-medium text-text-secondary
+    dark:text-text-dsecondary;
+}
+
+.tracking-card > div > strong {
+  @apply text-sm font-bold capitalize
+    text-primary dark:text-indigo-400;
+}
+
+/* ========================================
+   ORDERED ITEMS
+======================================== */
+
+.order-items {
+  @apply flex flex-col gap-3;
+}
+
+.order-item {
+  @apply flex min-w-0 items-center gap-3
+    border-b border-border pb-3 last:border-0
+    last:pb-0 dark:border-d-border;
+}
+
+.order-item img {
+  @apply h-16 w-16 shrink-0 rounded-xl
+    bg-slate-100 object-cover dark:bg-slate-800;
+}
+
+.order-item > div {
+  @apply min-w-0 flex-1;
+}
+
+.order-item h3 {
+  @apply truncate text-sm font-bold
+    text-text-primary dark:text-white;
+}
+
+.order-item p {
+  @apply mt-1 text-xs;
+}
+
+.order-item > strong {
+  @apply whitespace-nowrap text-sm font-extrabold
+    text-primary dark:text-indigo-400;
+}
+
+/* ========================================
+   DELIVERY ADDRESS
+======================================== */
+
+.tracking-card > p:not(.section-eyebrow) {
+  @apply break-words rounded-xl bg-slate-50
+    p-3 text-sm leading-6
+    dark:bg-slate-800/60;
+}
+
+/* ========================================
+   LIVE TRACKING SIDEBAR
+======================================== */
+
+.order-tracking-sidebar > .tracking-card:first-child {
+  @apply border-indigo-100
+    dark:border-indigo-500/20;
+}
+
+.order-tracking-sidebar > .tracking-card:first-child h2 {
+  @apply mb-5;
+}
+
+.order-tracking-sidebar > .tracking-card:first-child > p:last-child {
+  @apply mt-4 rounded-xl bg-indigo-50
+    p-3 text-xs capitalize text-indigo-700
+    dark:bg-indigo-500/10 dark:text-indigo-300;
+}
+
+/* ========================================
+   BILL SUMMARY
+======================================== */
+
+.order-tracking-sidebar .summary {
+  @apply rounded-2xl border border-border
+    bg-surface p-5 shadow-sm
+    dark:border-d-border dark:bg-d-surface;
+}
+
+.order-tracking-sidebar .summary h2 {
+  @apply mb-4 border-b border-border pb-4
+    text-lg font-extrabold text-text-primary
+    dark:border-d-border dark:text-white;
+}
+
+.order-tracking-sidebar .summary > div {
+  @apply flex items-center justify-between
+    gap-3 border-b border-dashed border-border
+    py-3 dark:border-d-border;
+}
+
+.order-tracking-sidebar .summary > div span {
+  @apply text-sm text-text-secondary
+    dark:text-text-dsecondary;
+}
+
+.order-tracking-sidebar .summary > div b {
+  @apply whitespace-nowrap text-sm font-bold
+    text-text-primary dark:text-white;
+}
+
+/* Total amount */
+.order-tracking-sidebar .summary > div:last-child {
+  @apply border-0 pb-0 pt-4;
+}
+
+.order-tracking-sidebar .summary > div:last-child span {
+  @apply font-bold text-text-primary dark:text-white;
+}
+
+.order-tracking-sidebar .summary > div:last-child b {
+  @apply text-lg font-extrabold text-primary
+    dark:text-indigo-400;
+}
+
+/* Order history button */
+.order-tracking-sidebar > .button.primary {
+  @apply flex w-full items-center justify-center
+    rounded-xl bg-primary px-5 py-3.5
+    text-sm font-bold text-white
+    shadow-md shadow-indigo-600/20
+    transition-all duration-200
+    hover:bg-primary-hover hover:shadow-lg
+    active:scale-[0.98];
+}
+
+/* ========================================
+   RESPONSIVE
+======================================== */
+
+@media (max-width: 1023px) {
+  .order-tracking-layout {
+    @apply grid-cols-1 gap-5;
+  }
+
+  .order-tracking-sidebar {
+    @apply grid grid-cols-1;
+  }
+}
+
+@media (max-width: 640px) {
+  .order-tracking-layout {
+    @apply gap-4;
+    margin-top: 1rem;
+  }
+
+  .order-details {
+    @apply gap-3;
+  }
+
+  .order-tracking-sidebar {
+    @apply gap-3;
+  }
+
+  .tracking-card {
+    @apply rounded-xl p-4;
+  }
+
+  .tracking-card h2 {
+    @apply mb-3 text-base;
+  }
+
+  .tracking-card > div:first-child h2 {
+    @apply text-lg;
+  }
+
+  .tracking-card p {
+    @apply text-xs leading-5;
+  }
+
+  .tracking-card > div:not(:first-child) {
+    @apply mt-3 gap-2 pt-3;
+  }
+
+  .tracking-card > div > span,
+  .tracking-card > div > strong {
+    @apply text-xs;
+  }
+
+  .order-item {
+    @apply gap-2 pb-3;
+  }
+
+  .order-item img {
+    @apply h-14 w-14 rounded-lg;
+  }
+
+  .order-item h3 {
+    @apply text-xs;
+  }
+
+  .order-item p {
+    @apply text-[11px];
+  }
+
+  .order-item > strong {
+    @apply text-xs;
+  }
+
+  .tracking-card > p:not(.section-eyebrow) {
+    @apply rounded-lg p-3 text-xs;
+  }
+
+  .order-tracking-sidebar .summary {
+    @apply rounded-xl p-4;
+  }
+
+  .order-tracking-sidebar .summary h2 {
+    @apply mb-3 pb-3 text-base;
+  }
+
+  .order-tracking-sidebar .summary > div {
+    @apply py-2.5;
+  }
+
+  .order-tracking-sidebar .summary > div span,
+  .order-tracking-sidebar .summary > div b {
+    @apply text-xs;
+  }
+
+  .order-tracking-sidebar .summary > div:last-child b {
+    @apply text-base;
+  }
+
+  .order-tracking-sidebar > .button.primary {
+    @apply rounded-lg py-3 text-xs;
+  }
+}
+/* ========================================
+   ORDER STATUS TRACKER
+======================================== */
+
+.status-steps {
+  @apply flex w-full items-start justify-between;
+  margin: 1.5rem 0;
+}
+
+.status-step {
+  @apply relative flex min-w-0 flex-1 flex-col
+    items-center gap-2 text-center;
+}
+
+/* Connecting line */
+.status-step:not(:last-child)::after {
+  content: "";
+  @apply absolute top-4 left-1/2 h-0.5 w-full
+    bg-slate-200 dark:bg-slate-700;
+  z-index: 0;
+}
+
+.status-step.active:not(:last-child)::after {
+  @apply bg-emerald-500;
+}
+
+/* Step number */
+.status-step span {
+  @apply relative z-10 flex h-8 w-8 shrink-0
+    items-center justify-center rounded-full
+    border-2 border-slate-200 bg-surface
+    text-xs font-bold text-slate-500
+    dark:border-slate-600 dark:bg-slate-800
+    dark:text-slate-400;
+}
+
+/* Completed steps */
+.status-step.active span {
+  @apply border-emerald-500 bg-emerald-500
+    text-white;
+}
+
+/* Step label */
+.status-step small {
+  @apply max-w-20 text-[11px] font-semibold
+    capitalize leading-4 text-text-secondary
+    dark:text-text-dsecondary;
+}
+
+.status-step.active small {
+  @apply font-bold text-emerald-700
+    dark:text-emerald-400;
+}
+
+/* ========================================
+   MOBILE
+======================================== */
+
+@media (max-width: 640px) {
+  .status-steps {
+    @apply flex flex-col items-start gap-0 my-4;
+  }
+
+  .status-step {
+    @apply relative flex h-12 min-h-12 w-full
+      flex-none flex-row items-center justify-start gap-3 text-left;
+  }
+
+  .status-step:not(:last-child)::after {
+    content: "";
+    @apply absolute left-[15px] top-8 z-0
+      h-4 w-0.5 bg-slate-200 dark:bg-slate-700;
+  }
+
+  .status-step.active:not(:last-child)::after {
+    @apply bg-emerald-500;
+  }
+
+  .status-step span {
+    @apply relative z-10 h-8 w-8 shrink-0;
+  }
+
+  .status-step small {
+    @apply max-w-none text-xs;
+  }
+}

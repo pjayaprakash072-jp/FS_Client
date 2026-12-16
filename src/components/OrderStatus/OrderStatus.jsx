@@ -18,7 +18,7 @@ const OrderStatus = ({status = "placed"}) => {
                 (step,index)=>(
                     <div 
                     className={index <= current ? "status-step active":"status-step"}
-                    key={step}
+                    key={step.replaceAll("_"," ")}
                     >
                         <span>{index+1}</span>
                         <small>{step}</small>
