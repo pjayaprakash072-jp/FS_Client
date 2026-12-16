@@ -1665,3 +1665,274 @@ AUTH FORM
     dark:text-text-dsecondary
     dark:hover:text-tahiti;
 }
+/* ========================================
+   RESPONSIVE OUTLET DETAIL
+======================================== */
+
+@media (min-width: 1024px) {
+  .outlet-detail > img,
+  .detail-placeholder {
+    @apply h-full min-h-[480px];
+    aspect-ratio: auto;
+  }
+}
+
+@media (max-width: 640px) {
+  .outlet-detail {
+    @apply rounded-2xl;
+  }
+
+  .outlet-detail > img,
+  .detail-placeholder {
+    @apply aspect-[16/10];
+  }
+
+  .outlet-detail > img {
+    @apply object-contain;
+  }
+
+  .detail-placeholder {
+    @apply text-6xl;
+  }
+
+  .outlet-detail > div:last-child {
+    @apply p-4;
+  }
+
+  .outlet-detail .section-heading {
+    @apply mb-5;
+  }
+
+  .outlet-detail .section-title {
+    @apply text-2xl;
+  }
+
+  .outlet-detail .section-description {
+    @apply text-sm leading-6;
+  }
+
+  .detail-meta {
+    @apply grid-cols-2 gap-2 mb-5;
+  }
+
+  .detail-meta span {
+    @apply gap-2 p-2.5 text-xs;
+  }
+
+  .detail-meta span:last-child {
+    @apply col-span-2;
+  }
+
+  .detail-meta span svg {
+    @apply h-9 w-9;
+  }
+
+  .outlet-detail .primary-btn {
+    @apply w-full;
+  }
+}
+/* ========================================
+   PROFILE CARD
+======================================== */
+
+.profile-card {
+  @apply mb-10 overflow-hidden rounded-2xl
+    border border-border bg-surface
+    p-5 shadow-sm transition-all duration-200
+    dark:border-d-border dark:bg-d-surface
+    sm:p-7;
+}
+
+   /* PROFILE DETAILS */
+
+.profile-card .details {
+  @apply flex flex-col items-center gap-4
+    sm:flex-row sm:gap-5;
+}
+
+.profile-card .details > div:nth-child(2) {
+  @apply min-w-0 flex-1 text-center
+    sm:text-left;
+}
+
+.profile-card .details h2 {
+  @apply text-xl font-extrabold
+    text-text-primary dark:text-white
+    sm:text-2xl;
+}
+
+.profile-card .details p {
+  @apply mt-1 break-all text-sm
+    text-text-secondary
+    dark:text-text-dsecondary;
+}
+   /* PROFILE AVATAR */
+
+.profile-card .avatar {
+  @apply flex h-20 w-20 shrink-0
+    items-center justify-center
+    rounded-2xl border-4 border-indigo-100
+    bg-linear-to-br from-indigo-600
+    to-violet-700 text-3xl font-extrabold
+    text-white shadow-lg shadow-indigo-600/20
+    dark:border-indigo-500/20
+    sm:h-24 sm:w-24 sm:text-4xl;
+}
+   /* PROFILE EDIT BUTTON */
+
+.profile-card .details > .button {
+  @apply flex h-11 w-11 shrink-0
+    items-center justify-center rounded-xl
+    bg-indigo-50 text-indigo-700
+    transition-all duration-200
+    hover:bg-indigo-100 hover:scale-105
+    active:scale-95
+    dark:bg-indigo-500/10
+    dark:text-indigo-400
+    dark:hover:bg-indigo-500/20;
+}
+
+.profile-card .details > .button svg {
+  @apply shrink-0;
+}
+
+   /* PROFILE EDIT FORM */
+
+.profile-card .form-grid {
+  @apply mt-7 grid grid-cols-1 gap-5
+    border-t border-border pt-6
+    dark:border-d-border
+    sm:grid-cols-2;
+}
+
+.profile-card .form-grid label {
+  @apply flex flex-col gap-2
+    text-sm font-semibold
+    text-text-primary dark:text-white;
+}
+
+.profile-card .form-input {
+  @apply w-full rounded-xl border
+    border-border bg-slate-50 px-4 py-3
+    text-sm text-text-primary outline-none
+    transition-all duration-200
+    placeholder:text-slate-400
+    focus:border-indigo-500
+    focus:bg-white focus:ring-4
+    focus:ring-indigo-500/10
+    dark:border-d-border dark:bg-slate-800
+    dark:text-white dark:focus:border-indigo-400
+    dark:focus:bg-slate-800;
+}
+
+.profile-card .form-input:disabled {
+  @apply cursor-not-allowed bg-slate-100
+    text-slate-400 opacity-80
+    dark:bg-slate-900 dark:text-slate-500;
+}
+
+.profile-card .submitbtn {
+  @apply mt-2 flex w-full items-center
+    justify-center rounded-xl
+    bg-primary px-5 py-3
+    text-sm font-bold text-white
+    shadow-md shadow-indigo-600/20
+    transition-all duration-200
+    hover:bg-primary-hover hover:shadow-lg
+    active:scale-[0.98]
+    sm:w-fit;
+}
+
+.profile-card .grid-span-2 {
+  @apply sm:col-span-2;
+}
+
+   /* ACCOUNT SETTINGS HEADING */
+
+
+.profile-card + .section-heading {
+  @apply mb-5 mt-10;
+}
+
+   /* PROFILE SETTINGS LINKS */
+
+
+.profile-links {
+  @apply grid grid-cols-1 gap-4
+    sm:grid-cols-2;
+}
+
+.profile-links a {
+  @apply flex min-h-19 items-center
+    gap-4 rounded-2xl border
+    border-border bg-surface px-5 py-4
+    shadow-sm transition-all duration-200
+    hover:-translate-y-1 hover:border-indigo-300
+    hover:shadow-lg
+    dark:border-d-border dark:bg-d-surface
+    dark:hover:border-indigo-500/40;
+}
+
+.profile-links a > svg:first-child {
+  @apply h-11 w-11 shrink-0 rounded-xl
+    bg-indigo-50 p-3 text-indigo-600
+    dark:bg-indigo-500/10 dark:text-indigo-400;
+}
+
+.profile-links a span {
+  @apply flex-1 text-sm font-bold
+    text-text-primary dark:text-white;
+}
+
+.profile-links a > svg:last-child {
+  @apply h-5 w-5 shrink-0
+    text-text-secondary transition-transform
+    duration-200
+    group-hover:translate-x-1
+    dark:text-text-dsecondary;
+}
+
+.profile-links a:hover > svg:last-child {
+  @apply translate-x-1 text-primary;
+}
+/* ========================================
+   RESPONSIVE PROFILE
+======================================== */
+
+@media (max-width: 640px) {
+  .profile-card {
+    @apply rounded-xl p-4;
+  }
+
+  .profile-card .details {
+    @apply gap-3;
+  }
+
+  .profile-card .details h2 {
+    @apply text-lg;
+  }
+
+  .profile-card .details p {
+    @apply text-xs;
+  }
+
+  .profile-card .details > .button {
+    @apply h-10 w-10;
+  }
+
+  .profile-card .form-grid {
+    @apply gap-4 pt-5;
+  }
+
+  .profile-card .submitbtn {
+    @apply w-full;
+  }
+
+  .profile-links {
+    @apply gap-3;
+  }
+
+  .profile-links a {
+    @apply min-h-17 rounded-xl p-3;
+  }
+}

@@ -88,29 +88,32 @@ const Profile = () => {
 
         {
             edit && (
-                <form className="form grid-2" onSubmit={handleSubmit}>
+                <form className="form-grid" onSubmit={handleSubmit}>
                     <label>
                         Name
                         <input
+                            className='form-input'
                             name="name"
                             value={form.name}
                             onChange={change}
-                        />
+                            />
                     </label>
 
                     <label>
                         Email
                         <input
+                            className='form-input'
                             name="email"
                             value={form.email}
                             disabled
                             onChange={change}
-                        />
+                            />
                     </label>
 
                     <label>
                         Phone Number
                         <input
+                            className='form-input'
                             name="phone"
                             value={form.phone}
                             onChange={change}
@@ -136,13 +139,19 @@ const Profile = () => {
     </div>
 
     <div className="profile-links">
-        <Link to="/profile/addresses">
+        <Link 
+        className='group'
+        to="/profile/addresses"
+        >
             <MapPin size={19} />
             <span>Saved Addresses</span>
             <ChevronRight />
         </Link>
 
-        <Link to="/orders">
+        <Link 
+        className='group'
+        to="/orders"
+        >
             <ShoppingBag size={19} />
             <span>Order History</span>
             <ChevronRight />
