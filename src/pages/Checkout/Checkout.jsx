@@ -13,6 +13,7 @@ const Checkout = () => {
     const {getItemsByOutlet,clearOutletcart} = useCart();
     const {selectedAddress,selectedPayment} = useCheckout();
     const [error,setError] = useState("");
+    const [busy, setBusy] = useState(false);
     const navigate = useNavigate();
     const {Razorpay} = useRazorpay();
     const items = getItemsByOutlet(outletId);
@@ -35,6 +36,7 @@ const Checkout = () => {
             return;
         }
         try {
+            setBusy(true);
             setError("");
             const payload = {
                 outlet:outletId,
@@ -49,6 +51,8 @@ const Checkout = () => {
             navigate("/orders")
         } catch (error) {
             setError(getErrorMessage(error));
+        }finally{
+            setBusy(false);
         }
     }
 
@@ -122,6 +126,7 @@ const Checkout = () => {
             return;
         }
         try {
+            setBusy(true);
             setError("");
             const payload = {
                 outlet:outletId,
@@ -140,6 +145,8 @@ const Checkout = () => {
         } catch (error) {
             console.log("Razorpay creation failed",error);
             setError(getErrorMessage(error));
+        }finally{
+            setBusy(false);
         }
     }
     const handlecheckout = ()=>{
@@ -223,18 +230,24 @@ const Checkout = () => {
                         : "primary"
                 } full submitbtn`}
                 disabled={
+                    busy ||
                     !selectedAddress ||
                     !selectedPayment?.method ||
                     !items.length
                 }
                 onClick={handlecheckout}
             >
-                {selectedPayment.method === "UPI" &&
-                selectedPayment.status !== "paid"
+                {
+                    busy ? ( 
+                        "Processing..."
+                    ):
+                    selectedPayment.method === "UPI" &&
+                    selectedPayment.status !== "paid"
                     ? `Pay ₹${total.toFixed(2)}`
-                    : "Place Order"}
+                    : "Place Order"
+                }
 
-                <ArrowRight />
+                {!busy && <ArrowRight />}
             </button>
         </div>
     </div>

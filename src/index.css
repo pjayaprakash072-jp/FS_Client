@@ -2505,3 +2505,420 @@ AUTH FORM
     @apply rounded-lg py-2.5 text-xs;
   }
 }
+/* ========================================
+   CHECKOUT PAGE
+======================================== */
+
+.checkout {
+  @apply grid grid-cols-1 items-start gap-6 lg:grid-cols-[1fr_360px];
+  margin-top: 1.5rem;
+}
+
+/* ========================================
+   CHECKOUT CHOICE CARDS
+======================================== */
+
+.checkout-cards {
+  @apply grid grid-cols-1 gap-4;
+}
+
+.choice-card {
+  @apply flex min-w-0 items-center gap-4 rounded-2xl
+    border border-border bg-surface p-5 shadow-sm
+    transition-all duration-300
+    hover:-translate-y-1 hover:border-indigo-300 hover:shadow-lg
+    dark:border-d-border dark:bg-d-surface
+    dark:hover:border-indigo-500/50;
+}
+
+.choice-card > svg:first-child {
+  @apply h-12 w-12 shrink-0 rounded-xl
+    bg-indigo-50 p-3 text-primary
+    dark:bg-indigo-500/10 dark:text-indigo-400;
+}
+
+.choice-card > div {
+  @apply min-w-0 flex-1;
+}
+
+.choice-card h3 {
+  @apply mb-1 text-base font-bold
+    text-text-primary dark:text-white;
+}
+
+.choice-card p {
+  @apply break-words text-sm leading-6
+    text-text-secondary dark:text-text-dsecondary;
+}
+
+.choice-card > svg:last-child {
+  @apply h-5 w-5 shrink-0 text-slate-400
+    transition-transform duration-200;
+}
+
+.choice-card:hover > svg:last-child {
+  @apply translate-x-1 text-primary;
+}
+
+/* ========================================
+   BILL SUMMARY
+======================================== */
+
+.summary {
+  @apply rounded-2xl border border-border
+    bg-surface p-5 shadow-sm
+    dark:border-d-border dark:bg-d-surface;
+}
+
+.summary h2 {
+  @apply mb-5 border-b border-border pb-4
+    text-lg font-extrabold text-text-primary
+    dark:border-d-border dark:text-white;
+}
+
+.summary > div {
+  @apply flex items-center justify-between gap-3
+    rounded-xl bg-slate-50 p-4
+    dark:bg-slate-800/70;
+}
+
+.summary > div span {
+  @apply text-sm font-medium text-text-secondary
+    dark:text-text-dsecondary;
+}
+
+.summary > div b {
+  @apply text-lg font-extrabold text-text-primary
+    dark:text-white;
+}
+
+/* ========================================
+   CHECKOUT SUBMIT BUTTON
+======================================== */
+
+.summary .submitbtn {
+  @apply mt-5 flex w-full items-center justify-center
+    gap-2 rounded-xl px-5 py-3.5 text-sm font-bold
+    shadow-md transition-all duration-200
+    active:scale-[0.98];
+}
+
+.summary .submitbtn.primary {
+  @apply bg-primary text-white shadow-indigo-600/20
+    hover:bg-primary-hover hover:shadow-lg;
+}
+
+.summary .submitbtn.disabled,
+.summary .submitbtn:disabled {
+  @apply cursor-not-allowed border border-border
+    bg-slate-100 text-slate-400 shadow-none
+    dark:border-d-border dark:bg-slate-800
+    dark:text-slate-500;
+}
+
+.summary .submitbtn svg {
+  @apply h-5 w-5 shrink-0 transition-transform duration-200;
+}
+
+.summary .submitbtn.primary:hover svg {
+  @apply translate-x-1;
+}
+
+/* ========================================
+   ERROR MESSAGE
+======================================== */
+
+.section > .error {
+  @apply mt-5 rounded-xl border border-red-200
+    bg-red-50 px-4 py-3 text-sm font-medium
+    text-red-700
+    dark:border-red-500/20 dark:bg-red-500/10
+    dark:text-red-400;
+}
+
+/* ========================================
+   TABLET RESPONSIVE
+======================================== */
+
+@media (max-width: 1023px) {
+  .checkout {
+    @apply grid-cols-1 gap-5;
+  }
+
+  .summary {
+    @apply w-full;
+  }
+}
+
+/* ========================================
+   MOBILE RESPONSIVE
+======================================== */
+
+@media (max-width: 640px) {
+  .checkout {
+    @apply gap-4;
+    margin-top: 1rem;
+  }
+
+  .checkout-cards {
+    @apply gap-3;
+  }
+
+  .choice-card {
+    @apply gap-3 rounded-xl p-4;
+  }
+
+  .choice-card > svg:first-child {
+    @apply h-10 w-10 rounded-lg p-2.5;
+  }
+
+  .choice-card h3 {
+    @apply text-sm;
+  }
+
+  .choice-card p {
+    @apply text-xs leading-5;
+  }
+
+  .choice-card > svg:last-child {
+    @apply h-4 w-4;
+  }
+
+  .summary {
+    @apply rounded-xl p-4;
+  }
+
+  .summary h2 {
+    @apply mb-4 pb-3 text-base;
+  }
+
+  .summary > div {
+    @apply rounded-lg p-3;
+  }
+
+  .summary > div span {
+    @apply text-xs;
+  }
+
+  .summary > div b {
+    @apply text-base;
+  }
+
+  .summary .submitbtn {
+    @apply mt-4 rounded-lg py-3 text-xs;
+  }
+}
+/* ========================================
+   SELECT DELIVERY ADDRESS
+======================================== */
+
+.empty-actions {
+  @apply mt-6 flex justify-start;
+}
+
+.empty-actions .primary-btn {
+  @apply inline-flex items-center justify-center
+    gap-2 rounded-xl bg-primary px-6 py-3
+    text-sm font-bold text-white
+    shadow-md shadow-indigo-600/20
+    transition-all duration-200
+    hover:-translate-y-0.5 hover:bg-primary-hover
+    hover:shadow-lg active:translate-y-0;
+}
+
+/* Address selection cards */
+.address-list .address-card {
+  @apply relative;
+}
+
+/* Selected/interactive address card */
+.address-list .address-card:has(> .button.primary) {
+  @apply cursor-pointer;
+}
+
+/* Empty state actions */
+.empty-actions:has(+ *) {
+  @apply mb-4;
+}
+
+/* ========================================
+   MOBILE RESPONSIVE
+======================================== */
+
+@media (max-width: 640px) {
+  .empty-actions {
+    @apply mt-4;
+  }
+
+  .empty-actions .primary-btn {
+    @apply w-full rounded-lg px-4 py-3 text-xs;
+  }
+}
+/* ========================================
+   PAYMENT METHOD PAGE
+======================================== */
+
+.payment-layout {
+  @apply grid grid-cols-1 items-start gap-6 lg:grid-cols-[1fr_360px];
+  margin-top: 1.5rem;
+}
+
+/* Payment options */
+.payment-options {
+  @apply grid grid-cols-1 gap-4;
+}
+
+/* Payment choice card */
+.payment-options .choice-card {
+  @apply flex min-w-0 cursor-pointer items-center gap-4
+    rounded-2xl border border-border bg-surface p-5
+    shadow-sm transition-all duration-200
+    hover:border-indigo-300 hover:shadow-md
+    dark:border-d-border dark:bg-d-surface
+    dark:hover:border-indigo-500/50;
+}
+
+/* Radio button */
+.payment-options .choice-card input[type="radio"] {
+  @apply h-5 w-5 shrink-0 cursor-pointer accent-indigo-600;
+}
+
+/* Card content */
+.payment-options .choice-card > div {
+  @apply min-w-0 flex-1;
+}
+
+.payment-options .choice-card h3 {
+  @apply mb-1 text-base font-bold
+    text-text-primary dark:text-white;
+}
+
+.payment-options .choice-card p {
+  @apply text-sm leading-6 text-text-secondary
+    dark:text-text-dsecondary;
+}
+
+/* Selected payment option */
+.payment-options .choice-card.selected {
+  @apply border-indigo-500 bg-indigo-50/70
+    shadow-md shadow-indigo-500/5
+    dark:border-indigo-400 dark:bg-indigo-500/10;
+}
+
+.payment-options .choice-card.selected h3 {
+  @apply text-indigo-700 dark:text-indigo-300;
+}
+
+/* Keyboard accessibility */
+.payment-options .choice-card:focus-within {
+  @apply outline-none ring-4 ring-indigo-500/10;
+}
+
+/* ========================================
+   PAYMENT SUMMARY
+======================================== */
+
+.payment-layout .summary {
+  @apply rounded-2xl border border-border bg-surface
+    p-5 shadow-sm dark:border-d-border dark:bg-d-surface;
+}
+
+.payment-layout .summary h2 {
+  @apply mb-5 border-b border-border pb-4
+    text-lg font-extrabold text-text-primary
+    dark:border-d-border dark:text-white;
+}
+
+.payment-layout .summary > div {
+  @apply flex items-center justify-between gap-3
+    rounded-xl bg-slate-50 p-4
+    dark:bg-slate-800/70;
+}
+
+.payment-layout .summary > div span {
+  @apply text-sm font-medium text-text-secondary
+    dark:text-text-dsecondary;
+}
+
+.payment-layout .summary > div b {
+  @apply text-sm font-bold text-primary dark:text-indigo-400;
+}
+
+/* Continue button */
+.payment-layout .summary > button {
+  @apply mt-5 flex w-full items-center justify-center
+    gap-2 rounded-xl bg-primary px-5 py-3.5
+    text-sm font-bold text-white
+    shadow-md shadow-indigo-600/20
+    transition-all duration-200
+    hover:bg-primary-hover hover:shadow-lg
+    active:scale-[0.98]
+    disabled:cursor-not-allowed disabled:opacity-50
+    disabled:shadow-none;
+}
+
+.payment-layout .summary > button svg {
+  @apply h-5 w-5 transition-transform duration-200;
+}
+
+.payment-layout .summary > button:not(:disabled):hover svg {
+  @apply translate-x-1;
+}
+
+/* ========================================
+   RESPONSIVE
+======================================== */
+
+@media (max-width: 1023px) {
+  .payment-layout {
+    @apply grid-cols-1 gap-5;
+  }
+}
+
+@media (max-width: 640px) {
+  .payment-layout {
+    @apply gap-4;
+    margin-top: 1rem;
+  }
+
+  .payment-options {
+    @apply gap-3;
+  }
+
+  .payment-options .choice-card {
+    @apply gap-3 rounded-xl p-4;
+  }
+
+  .payment-options .choice-card input[type="radio"] {
+    @apply h-4 w-4;
+  }
+
+  .payment-options .choice-card h3 {
+    @apply text-sm;
+  }
+
+  .payment-options .choice-card p {
+    @apply text-xs leading-5;
+  }
+
+  .payment-layout .summary {
+    @apply rounded-xl p-4;
+  }
+
+  .payment-layout .summary h2 {
+    @apply mb-4 pb-3 text-base;
+  }
+
+  .payment-layout .summary > div {
+    @apply rounded-lg p-3;
+  }
+
+  .payment-layout .summary > div span,
+  .payment-layout .summary > div b {
+    @apply text-xs;
+  }
+
+  .payment-layout .summary > button {
+    @apply mt-4 rounded-lg py-3 text-xs;
+  }
+}
