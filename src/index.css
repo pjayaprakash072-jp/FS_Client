@@ -2712,11 +2712,11 @@ AUTH FORM
    SELECT DELIVERY ADDRESS
 ======================================== */
 
-.empty-actions {
+.empty-address {
   @apply mt-6 flex justify-start;
 }
 
-.empty-actions .primary-btn {
+.empty-address .primary-btn {
   @apply inline-flex items-center justify-center
     gap-2 rounded-xl bg-primary px-6 py-3
     text-sm font-bold text-white
@@ -2920,5 +2920,255 @@ AUTH FORM
 
   .payment-layout .summary > button {
     @apply mt-4 rounded-lg py-3 text-xs;
+  }
+}
+/* ========================================
+   SHOPPING CART PAGE
+======================================== */
+
+.cart {
+  @apply mt-8 border-t border-border pt-7
+    dark:border-d-border;
+}
+
+.cart > .section-heading {
+  @apply mb-5;
+}
+
+.cart .section-title {
+  @apply text-2xl font-extrabold;
+}
+
+/* ========================================
+   CART LAYOUT
+======================================== */
+
+.cart-layout {
+  @apply grid grid-cols-1 items-start gap-6
+    lg:grid-cols-[1fr_350px];
+}
+
+/* Cart items container */
+.cart-layout > div:first-child {
+  @apply flex min-w-0 flex-col gap-4;
+}
+
+/* ========================================
+   CART SUMMARY
+======================================== */
+
+.cart .summary {
+  @apply sticky top-24 rounded-2xl
+    border border-border bg-surface p-5
+    shadow-sm dark:border-d-border dark:bg-d-surface;
+}
+
+.cart .summary h2 {
+  @apply mb-5 border-b border-border pb-4
+    text-lg font-extrabold text-text-primary
+    dark:border-d-border dark:text-white;
+}
+
+.cart .summary > div {
+  @apply flex items-center justify-between gap-3
+    border-b border-dashed border-border py-3
+    dark:border-d-border;
+}
+
+.cart .summary > div span {
+  @apply text-sm font-medium text-text-secondary
+    dark:text-text-dsecondary;
+}
+
+.cart .summary > div b {
+  @apply text-sm font-bold text-text-primary
+    dark:text-white;
+}
+
+/* Total amount row */
+.cart .summary > div:last-of-type {
+  @apply mt-2 border-b-0 pt-4;
+}
+
+.cart .summary > div:last-of-type span {
+  @apply text-base font-bold text-text-primary
+    dark:text-white;
+}
+
+.cart .summary > div:last-of-type b {
+  @apply text-xl font-extrabold text-primary;
+}
+
+/* Checkout button */
+.cart .summary > .button.primary {
+  @apply mt-5 flex w-full items-center
+    justify-center gap-2 rounded-xl
+    bg-primary px-5 py-3.5 text-sm font-bold
+    text-white shadow-md shadow-indigo-600/20
+    transition-all duration-200
+    hover:-translate-y-0.5 hover:bg-primary-hover
+    hover:shadow-lg active:translate-y-0;
+}
+
+.cart .summary > .button.primary svg {
+  @apply h-5 w-5 shrink-0 transition-transform duration-200;
+}
+
+.cart .summary > .button.primary:hover svg {
+  @apply translate-x-1;
+}
+
+/* ========================================
+   RESPONSIVE DESIGN
+======================================== */
+
+@media (max-width: 1023px) {
+  .cart-layout {
+    @apply grid-cols-1 gap-5;
+  }
+
+  .cart .summary {
+    @apply static;
+  }
+}
+
+@media (max-width: 640px) {
+  .cart {
+    @apply mt-6 pt-5;
+  }
+
+  .cart > .section-heading {
+    @apply mb-4;
+  }
+
+  .cart .section-title {
+    @apply text-xl;
+  }
+
+  .cart-layout {
+    @apply gap-4;
+  }
+
+  .cart-layout > div:first-child {
+    @apply gap-3;
+  }
+
+  .cart .summary {
+    @apply rounded-xl p-4;
+  }
+
+  .cart .summary h2 {
+    @apply mb-3 pb-3 text-base;
+  }
+
+  .cart .summary > div {
+    @apply py-2.5;
+  }
+
+  .cart .summary > div span,
+  .cart .summary > div b {
+    @apply text-xs;
+  }
+
+  .cart .summary > div:last-of-type span {
+    @apply text-sm;
+  }
+
+  .cart .summary > div:last-of-type b {
+    @apply text-lg;
+  }
+
+  .cart .summary > .button.primary {
+    @apply mt-4 rounded-lg py-3 text-xs;
+  }
+}
+
+/* CART ITEM */
+.cart-item {
+  @apply flex items-center justify-between gap-4
+    rounded-xl border border-border bg-surface p-4
+    shadow-sm dark:border-d-border dark:bg-d-surface;
+}
+
+.cart-item > div:first-child {
+  @apply min-w-0 flex-1;
+}
+
+.cart-item h3 {
+  @apply text-sm font-bold text-text-primary dark:text-white;
+}
+
+.cart-item > div:first-child p {
+  @apply mt-1 text-xs text-text-secondary dark:text-text-dsecondary;
+}
+
+/* Quantity controls */
+.cart-item .quantity {
+  @apply flex items-center gap-2 rounded-lg
+    border border-border bg-slate-50 p-1
+    dark:border-d-border dark:bg-slate-800;
+}
+
+.cart-item .quantity button {
+  @apply flex h-8 w-8 items-center justify-center
+    rounded-md border-0 bg-white text-slate-800
+    shadow-sm hover:bg-indigo-50 hover:text-indigo-600
+    dark:bg-slate-700 dark:text-white
+    dark:hover:bg-slate-600;
+}
+
+.cart-item .quantity button svg {
+  @apply h-4 w-4 shrink-0;
+  color: inherit;
+}
+
+.cart-item .quantity b {
+  @apply min-w-5 text-center text-sm font-bold
+    text-text-primary dark:text-white;
+}
+
+/* Total price */
+.cart-item > strong {
+  @apply whitespace-nowrap text-sm font-extrabold
+    text-primary dark:text-indigo-400;
+}
+
+/* Delete button */
+.cart-item .icon-btn.danger {
+  @apply flex h-8 w-8 shrink-0 items-center justify-center
+    rounded-lg bg-red-50 text-red-600
+    hover:bg-red-100
+    dark:bg-red-500/10 dark:text-red-400
+    dark:hover:bg-red-500/20;
+}
+
+/* MOBILE */
+@media (max-width: 640px) {
+  .cart-item {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 12px;
+    @apply rounded-lg p-3;
+  }
+
+  .cart-item > div:first-child {
+    grid-column: 1;
+  }
+
+  .cart-item .icon-btn.danger {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .cart-item .quantity {
+    grid-column: 1;
+    grid-row: 2;
+    justify-self: start;
+  }
+
+  .cart-item > strong {
+    grid-column: 2;
+    grid-row: 2;
+    @apply text-sm;
   }
 }

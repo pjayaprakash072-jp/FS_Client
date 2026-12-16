@@ -58,7 +58,7 @@ if(busy) return <Loader label="Loading Addresses"/>
             )
         }
 
-        <div className="empty-actions">
+        <div className="empty-address">
             <Link className="primary-btn" to="/profile/addaddress">
                 Add Address
             </Link>
