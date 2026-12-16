@@ -26,7 +26,6 @@ const Navbar = ({ openSidebar,dark,setDark }) => {
 <header className="navbar">
   <div className="navbar-body">
 
-    {/* LEFT SECTION */}
     <div className="navbar-start">
       {token ? (
         <button className="button primary" onClick={openSidebar}>
@@ -41,7 +40,7 @@ const Navbar = ({ openSidebar,dark,setDark }) => {
       <strong className="navbar-title">FoodStack</strong>
     </div>
 
-    {/* CENTER NAVIGATION */}
+
     <div className="navbar-links">
       {userLinks
         .filter(({ label }) => label !== "Cart")
@@ -58,7 +57,6 @@ const Navbar = ({ openSidebar,dark,setDark }) => {
         ))}
     </div>
 
-    {/* RIGHT ACTIONS */}
     <div className="navbar-actions">
 
         {
@@ -81,7 +79,6 @@ const Navbar = ({ openSidebar,dark,setDark }) => {
         )}
       </NavLink>
 
-      {/* AUTHENTICATION ACTIONS */}
       {token ? (
         <NavLink to="/profile" className="navbar-user">
           <UserCircle size={29} />
@@ -99,7 +96,6 @@ const Navbar = ({ openSidebar,dark,setDark }) => {
       )}
     </div>
 
-    {/* MOBILE NAVIGATION */}
     <div className="mobile-navbar">
 
       {userLinks
@@ -119,7 +115,6 @@ const Navbar = ({ openSidebar,dark,setDark }) => {
 
   </div>
 
-  {/* MODALS */}
   <Modal
     open={openLogin}
     close={() => setOpenLogin(false)}

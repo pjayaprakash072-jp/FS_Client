@@ -70,7 +70,8 @@ const Sidebar = ({open,CloseSidebar,dark,setDark}) => {
               <button 
                 type="button"
                 className="sidebar-logout"
-                onClick={logout}
+                onClick={()=>{logout(),CloseSidebar()}}
+                
               >
                 <LogOut size={18}/>
                 <span>Logout</span>

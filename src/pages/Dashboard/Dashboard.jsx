@@ -13,7 +13,7 @@ const Dashboard = () => {
           <span className="eyebrow">FoodStack Delivery</span>
           <h1>Your favorite food,
             <br />
-            <em>delivered</em>
+            <span>delivered</span>
           </h1>
           <p>
             Discover Outlets, explore menus, and get delicious meals delivered to your door.
@@ -43,13 +43,15 @@ const Dashboard = () => {
           <span>🥗</span>
         </div>
       </section>
-      <section className="-">
+      <section className="home-outlets">
         <header className="section-header">
           <div>
             <p className="section-eyebrow">Discover</p>
-            <h2 className='section-title'> Popular Outlets</h2>
+            <div className="section-link">
+              <h2 className='section-title'> Popular Outlets</h2>
+              <Link className='btn' to="/outlets">View all<ArrowRight/></Link>
+            </div>
           </div>
-            <Link to="/outlets">View all<ArrowRight/></Link>
         </header>
         <OutletList compact/>
       </section>
