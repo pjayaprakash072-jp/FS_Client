@@ -1,7 +1,7 @@
 
-const AddressCard = ({a,remove,select,selecetThis}) => {
+const AddressCard = ({a,remove,select,selectThis}) => {
   return (
-        <div className="address-card" key={a._id} onClick={select ? selecetThis : undefined}>
+        <div className="address-card" key={a._id} onClick={select ? selectThis : undefined}>
             <div className="row-between">
                 <b>{a.label || "Address"}</b>
                 {
@@ -11,7 +11,7 @@ const AddressCard = ({a,remove,select,selecetThis}) => {
                 }
                 {
                     !select && (
-                        <button className="button danger" onClick={()=>remove(a._id)}>
+                        <button className="button danger" onClick={(e)=>{e.stopPropagation(); remove(a._id)}}>
                             Delete
                         </button>
                     )

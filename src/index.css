@@ -1936,3 +1936,572 @@ AUTH FORM
     @apply min-h-17 rounded-xl p-3;
   }
 }
+/* ========================================
+   ADDRESS FORM
+======================================== */
+
+.form.grid-2 {
+  @apply grid grid-cols-1 gap-5
+    sm:grid-cols-2;
+}
+
+.form.grid-2 label {
+  @apply flex min-w-0 flex-col gap-2
+    text-sm font-semibold
+    text-text-primary
+    dark:text-white;
+}
+
+.form.grid-2 .grid-span-2 {
+  @apply sm:col-span-2;
+}
+
+   /* ADDRESS INPUTS */
+
+.form.grid-2 input:not([type="checkbox"]),
+.form.grid-2 select {
+  @apply w-full min-w-0 rounded-xl
+    border border-border bg-slate-50
+    px-4 py-3 text-sm font-normal
+    text-text-primary outline-none
+    transition-all duration-200
+    placeholder:text-slate-400
+    focus:border-indigo-500
+    focus:bg-white focus:ring-4
+    focus:ring-indigo-500/10
+    dark:border-d-border
+    dark:bg-slate-800
+    dark:text-white
+    dark:placeholder:text-slate-500
+    dark:focus:border-indigo-400
+    dark:focus:bg-slate-800;
+}
+
+.form.grid-2 select {
+  @apply cursor-pointer;
+}
+
+.form.grid-2 input:disabled {
+  @apply cursor-not-allowed opacity-60;
+}
+
+.form.grid-2 input:focus,
+.form.grid-2 select:focus {
+  @apply relative;
+}
+   /* DEFAULT ADDRESS CHECKBOX */
+
+.form.grid-2 .checkbox {
+  @apply flex items-center justify-between
+    gap-4 rounded-xl border border-border
+    bg-slate-50 px-4 py-4
+    dark:border-d-border dark:bg-slate-800/60;
+}
+
+.form.grid-2 .checkbox span {
+  @apply text-sm font-semibold
+    text-text-primary dark:text-white;
+}
+
+.form.grid-2 .checkbox input[type="checkbox"] {
+  @apply h-5 w-5 shrink-0 cursor-pointer
+    accent-indigo-600;
+}
+   /* SAVE ADDRESS BUTTON */
+
+.form.grid-2 .submitbtn {
+  @apply flex w-full items-center
+    justify-center rounded-xl
+    bg-primary px-5 py-3.5
+    text-sm font-bold text-white
+    shadow-md shadow-indigo-600/20
+    transition-all duration-200
+    hover:bg-primary-hover hover:shadow-lg
+    active:scale-[0.98]
+    disabled:cursor-not-allowed
+    disabled:opacity-60
+    disabled:hover:shadow-md;
+}
+/* ========================================
+   RESPONSIVE ADDRESS FORM
+======================================== */
+
+@media (max-width: 640px) {
+  .form.grid-2 {
+    @apply grid-cols-1 gap-4;
+  }
+
+  .form.grid-2 label {
+    @apply text-xs;
+  }
+
+  .form.grid-2 input:not([type="checkbox"]),
+  .form.grid-2 select {
+    @apply rounded-lg px-3 py-3 text-sm;
+  }
+
+  .form.grid-2 .checkbox {
+    @apply rounded-lg px-3 py-3;
+  }
+
+  .form.grid-2 .checkbox span {
+    @apply text-xs;
+  }
+
+  .form.grid-2 .submitbtn {
+    @apply py-3 text-sm;
+  }
+}
+
+/* ========================================
+   LOCATION CHOOSE SECTION
+======================================== */
+
+.location-choose {
+  @apply mb-6 rounded-2xl border border-border
+    bg-surface p-5 shadow-sm
+    dark:border-d-border dark:bg-d-surface
+    sm:p-6;
+}
+
+.location-choose .section-heading {
+  @apply mb-5;
+}
+/* ========================================
+   LOCATION ACTION BUTTONS
+======================================== */
+
+.location-choose .button {
+  @apply flex w-full items-center justify-center
+    gap-2 rounded-xl px-5 py-3.5
+    text-sm font-bold
+    transition-all duration-200
+    active:scale-[0.98];
+}
+
+.location-choose .button.primary {
+  @apply bg-primary text-white
+    shadow-md shadow-indigo-600/20
+    hover:bg-primary-hover hover:shadow-lg
+    disabled:cursor-not-allowed
+    disabled:opacity-60;
+}
+
+.location-choose .button + .button {
+  @apply mt-3;
+}
+
+/* Current location button */
+.location-choose .button:first-of-type {
+  @apply border border-primary;
+}
+
+/* Map selection button */
+.location-choose .button:last-of-type {
+  @apply border border-border bg-slate-50
+    text-text-primary shadow-none
+    hover:border-indigo-300 hover:bg-indigo-50
+    dark:border-d-border dark:bg-slate-800
+    dark:text-white
+    dark:hover:border-indigo-500/40
+    dark:hover:bg-indigo-500/10;
+}
+/* ========================================
+   SELECTED LOCATION
+======================================== */
+
+.location-top {
+  @apply mb-6 rounded-2xl border
+    border-teal-200 bg-teal-50 p-5
+    dark:border-teal-500/20
+    dark:bg-teal-500/10;
+}
+
+.location-top .section-eyebrow {
+  @apply mb-3 text-teal-700
+    dark:text-teal-400;
+}
+
+.location-top p:not(.section-eyebrow) {
+  @apply flex flex-wrap items-center
+    gap-2 py-1.5 text-sm
+    text-text-secondary
+    dark:text-text-dsecondary;
+}
+
+.location-top strong {
+  @apply font-bold text-text-primary
+    dark:text-white;
+}
+/* ========================================
+   ADDRESS FORM SECTION
+======================================== */
+
+.address-form-section {
+  @apply rounded-2xl border border-border
+    bg-surface p-5 shadow-sm
+    dark:border-d-border dark:bg-d-surface
+    sm:p-7;
+}
+
+.address-form-section .section-heading {
+  @apply mb-6;
+}
+/* ========================================
+   ADDRESS ERROR MESSAGE
+======================================== */
+
+.section > .error {
+  @apply mb-5 rounded-xl border
+    border-red-200 bg-red-50
+    px-4 py-3 text-sm font-medium
+    leading-6 text-red-700
+    dark:border-red-500/20
+    dark:bg-red-500/10
+    dark:text-red-400;
+}
+/* ========================================
+   RESPONSIVE ADDRESS PAGE
+======================================== */
+
+@media (max-width: 640px) {
+  .location-choose {
+    @apply rounded-xl p-4;
+  }
+
+  .location-choose .section-heading {
+    @apply mb-4;
+  }
+
+  .location-choose .button {
+    @apply rounded-lg py-3 text-xs;
+  }
+
+  .location-top {
+    @apply rounded-xl p-4;
+  }
+
+  .location-top p:not(.section-eyebrow) {
+    @apply text-xs;
+  }
+
+  .address-form-section {
+    @apply rounded-xl p-4;
+  }
+
+  .address-form-section .section-heading {
+    @apply mb-5;
+  }
+}
+/* ========================================
+   LOCATION PICKER MAP
+======================================== */
+
+.location-picker {
+  @apply w-full overflow-hidden rounded-2xl border border-border bg-surface shadow-lg
+    dark:border-d-border dark:bg-d-surface;
+}
+
+/* Leaflet map container */
+.location-picker .leaflet-container {
+  width: 100%;
+  height: 500px;
+  z-index: 1;
+  background: #e2e8f0;
+  font-family: Inter, sans-serif;
+}
+
+/* Map controls */
+.location-picker .leaflet-control-zoom a {
+  @apply text-text-primary dark:text-white;
+}
+
+.location-picker .leaflet-control-attribution {
+  @apply text-[10px] sm:text-xs;
+}
+
+/* Action buttons container */
+.location-picker .location-choose {
+  @apply flex flex-col gap-3 border-t border-border bg-surface p-4
+    dark:border-d-border dark:bg-d-surface sm:flex-row sm:justify-end sm:p-5;
+}
+
+/* Common button style */
+.location-picker .location-choose .button {
+  @apply inline-flex w-full items-center justify-center rounded-xl
+    px-5 py-3 text-sm font-bold transition-all duration-200
+    active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50
+    sm:w-auto sm:min-w-40;
+}
+
+/* Confirm button */
+.location-picker .location-choose .button:first-child {
+  @apply border border-primary bg-primary text-white
+    shadow-md shadow-indigo-600/20
+    hover:bg-primary-hover hover:shadow-lg;
+}
+
+/* Cancel button */
+.location-picker .location-choose .button:last-child {
+  @apply border border-border bg-slate-100 text-text-primary
+    hover:border-slate-300 hover:bg-slate-200
+    dark:border-d-border dark:bg-slate-800 dark:text-white
+    dark:hover:bg-slate-700;
+}
+
+/* ========================================
+   MOBILE RESPONSIVE
+======================================== */
+
+@media (max-width: 640px) {
+  .location-picker {
+    @apply rounded-xl;
+  }
+
+  .location-picker .leaflet-container {
+    height: 380px;
+  }
+
+  .location-picker .location-choose {
+    @apply gap-2 p-3;
+  }
+
+  .location-picker .location-choose .button {
+    @apply w-full rounded-lg py-3 text-xs;
+  }
+}
+
+@media (max-width: 380px) {
+  .location-picker .leaflet-container {
+    height: 320px;
+  }
+}
+/* ========================================
+   SAVED ADDRESSES PAGE
+======================================== */
+
+.address-list {
+  @apply grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3;
+  margin-top: 1.5rem;
+}
+
+/* Page heading */
+.section > .section-heading {
+  @apply flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between;
+}
+
+/* Add Address button */
+.section-heading > .primary-btn {
+  @apply inline-flex shrink-0 items-center justify-center
+    rounded-xl bg-primary px-5 py-3
+    text-sm font-bold text-white
+    shadow-md shadow-indigo-600/20
+    transition-all duration-200
+    hover:-translate-y-0.5 hover:bg-primary-hover hover:shadow-lg
+    active:translate-y-0;
+}
+
+/* Error message */
+.section > .error {
+  @apply mt-5 rounded-xl border border-red-200 bg-red-50
+    px-4 py-3 text-sm font-medium text-red-700
+    dark:border-red-500/20 dark:bg-red-500/10 dark:text-red-400;
+}
+
+/* ========================================
+   EMPTY ADDRESS STATE
+======================================== */
+
+.section .empty-state {
+  @apply mt-6 flex flex-col items-center justify-center
+    rounded-2xl border border-dashed border-border
+    bg-surface px-5 py-12 text-center
+    dark:border-d-border dark:bg-d-surface;
+}
+
+.section .empty-state h2 {
+  @apply mb-2 text-xl font-bold text-text-primary dark:text-white;
+}
+
+.section .empty-state p {
+  @apply max-w-md text-sm leading-6 text-text-secondary
+    dark:text-text-dsecondary;
+}
+
+.section .empty-state .primary-btn {
+  @apply mt-5 inline-flex items-center justify-center
+    rounded-xl bg-primary px-5 py-3
+    text-sm font-bold text-white
+    shadow-md shadow-indigo-600/20
+    transition-all duration-200
+    hover:bg-primary-hover hover:shadow-lg;
+}
+
+/* ========================================
+   MOBILE RESPONSIVE
+======================================== */
+
+@media (max-width: 640px) {
+  .section > .section-heading {
+    @apply gap-4;
+  }
+
+  .section-heading > .primary-btn {
+    @apply w-full rounded-lg py-3 text-xs;
+  }
+
+  .address-list {
+    @apply grid-cols-1 gap-3;
+    margin-top: 1rem;
+  }
+
+  .section .empty-state {
+    @apply mt-4 rounded-xl px-4 py-9;
+  }
+
+  .section .empty-state h2 {
+    @apply text-lg;
+  }
+
+  .section .empty-state p {
+    @apply text-xs leading-5;
+  }
+
+  .section .empty-state .primary-btn {
+    @apply w-full rounded-lg py-3 text-xs;
+  }
+}
+/* ========================================
+   ADDRESS CARD
+======================================== */
+
+.address-card {
+  @apply flex min-w-0 flex-col gap-4 rounded-2xl
+    border border-border bg-surface p-5 shadow-sm
+    transition-all duration-300
+    hover:-translate-y-1 hover:border-indigo-200 hover:shadow-lg
+    dark:border-d-border dark:bg-d-surface
+    dark:hover:border-indigo-500/40;
+}
+
+/* Top row: address label + actions */
+.address-card .row-between {
+  @apply flex flex-wrap items-center justify-between gap-3;
+}
+
+.address-card .row-between b {
+  @apply text-base font-extrabold text-text-primary
+    dark:text-white;
+}
+
+/* Default badge */
+.default-badge {
+  @apply inline-flex items-center rounded-full
+    border border-emerald-200 bg-emerald-50
+    px-3 py-1 text-xs font-bold text-emerald-700
+    dark:border-emerald-500/20 dark:bg-emerald-500/10
+    dark:text-emerald-400;
+}
+
+/* Delete button */
+.address-card .button.danger {
+  @apply inline-flex items-center justify-center
+    rounded-lg border border-red-200 bg-red-50
+    px-3 py-2 text-xs font-bold text-red-600
+    transition-all duration-200
+    hover:border-red-300 hover:bg-red-100
+    active:scale-95
+    dark:border-red-500/20 dark:bg-red-500/10
+    dark:text-red-400 dark:hover:bg-red-500/20;
+}
+
+/* Person details */
+.address-person {
+  @apply flex flex-wrap items-center gap-x-3 gap-y-1
+    border-b border-border pb-3
+    dark:border-d-border;
+}
+
+.address-person strong {
+  @apply text-sm font-bold text-text-primary
+    dark:text-white;
+}
+
+.address-person span {
+  @apply text-sm text-text-secondary
+    dark:text-text-dsecondary;
+}
+
+/* Address information */
+.address-details {
+  @apply flex flex-col gap-1;
+}
+
+.address-details p {
+  @apply break-words text-sm leading-6
+    text-text-secondary dark:text-text-dsecondary;
+}
+
+.address-details p:last-child {
+  @apply font-semibold text-text-primary
+    dark:text-slate-200;
+}
+
+/* Select button */
+.address-card > .button.primary {
+  @apply mt-auto inline-flex w-full items-center
+    justify-center rounded-xl bg-primary
+    px-4 py-3 text-sm font-bold text-white
+    shadow-sm shadow-indigo-600/20
+    transition-all duration-200
+    hover:bg-primary-hover hover:shadow-md
+    active:scale-[0.98];
+}
+
+/* ========================================
+   CHECKOUT SELECTION INTERACTION
+======================================== */
+
+.address-card:has(> .button.primary) {
+  @apply cursor-pointer;
+}
+
+.address-card:has(> .button.primary):hover {
+  @apply border-indigo-400 shadow-lg
+    dark:border-indigo-400;
+}
+
+/* ========================================
+   MOBILE RESPONSIVE
+======================================== */
+
+@media (max-width: 640px) {
+  .address-card {
+    @apply gap-3 rounded-xl p-4;
+  }
+
+  .address-card .row-between b {
+    @apply text-sm;
+  }
+
+  .default-badge {
+    @apply px-2.5 py-1 text-[10px];
+  }
+
+  .address-card .button.danger {
+    @apply rounded-lg px-2.5 py-1.5 text-[11px];
+  }
+
+  .address-person strong,
+  .address-person span {
+    @apply text-xs;
+  }
+
+  .address-details p {
+    @apply text-xs leading-5;
+  }
+
+  .address-card > .button.primary {
+    @apply rounded-lg py-2.5 text-xs;
+  }
+}
