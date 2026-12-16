@@ -49,7 +49,7 @@ const Dashboard = () => {
             <p className="section-eyebrow">Discover</p>
             <div className="section-link">
               <h2 className='section-title'> Popular Outlets</h2>
-              <Link className='btn' to="/outlets">View all<ArrowRight/></Link>
+              <Link className='view-link' to="/outlets">View all<ArrowRight/></Link>
             </div>
           </div>
         </header>

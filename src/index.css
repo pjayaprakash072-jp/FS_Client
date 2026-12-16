@@ -904,6 +904,16 @@ NAVBAR
 .section-link{
   @apply flex items-center justify-between
 }
+.view-link{
+  @apply inline-flex items-center
+    gap-2 rounded-lg
+    text-sm font-semibold
+    text-text-secondary
+    transition-colors duration-200
+    hover:text-primary
+    dark:text-text-dsecondary
+    dark:hover:text-tahiti;
+}
 .home-outlets{
   @apply mt-5
 }
@@ -1526,4 +1536,132 @@ AUTH FORM
   .add-btn {
     @apply gap-1 px-2 py-1.5 text-[11px];
   }
+}
+/* ========================================
+   OUTLET DETAIL SECTION
+======================================== */
+
+.outlet-detail {
+  @apply grid grid-cols-1 overflow-hidden
+    rounded-3xl border border-border
+    bg-surface shadow-sm
+    transition-all duration-300
+    dark:border-d-border dark:bg-d-surface
+    lg:grid-cols-2;
+}
+
+.outlet-detail > img,
+.detail-placeholder {
+  @apply w-full aspect-16/10;
+}
+
+.outlet-detail > img {
+  @apply object-cover bg-slate-100
+    dark:bg-slate-800;
+}
+
+.detail-placeholder {
+  @apply flex items-center justify-center
+    bg-linear-to-br from-orange-50 to-amber-100
+    text-7xl
+    dark:from-slate-800 dark:to-slate-700;
+}
+/* ========================================
+   OUTLET INFORMATION
+======================================== */
+
+.outlet-detail > div:last-child {
+  @apply flex flex-col justify-center
+    p-5 sm:p-8 lg:p-10;
+}
+
+.outlet-detail .section-heading {
+  @apply mb-6;
+}
+
+.outlet-detail .section-title {
+  @apply text-2xl font-extrabold
+    leading-tight tracking-tight
+    sm:text-3xl lg:text-4xl;
+}
+
+.outlet-detail .section-description {
+  @apply mt-3 max-w-xl
+    text-sm leading-7
+    sm:text-base;
+}
+/* ========================================
+   OUTLET META INFORMATION
+======================================== */
+
+.detail-meta {
+  @apply mb-7 grid grid-cols-1
+    gap-3 sm:grid-cols-3;
+}
+
+.detail-meta span {
+  @apply flex min-w-0 items-center
+    gap-3 rounded-xl border border-border
+    bg-slate-50 p-3
+    text-sm font-semibold text-text-primary
+    dark:border-d-border dark:bg-slate-800/60
+    dark:text-white;
+}
+
+.detail-meta span svg {
+  @apply h-10 w-10 shrink-0 rounded-lg
+    p-2;
+}
+
+.detail-meta span:nth-child(1) svg {
+  @apply bg-amber-100 text-amber-600
+    dark:bg-amber-500/10 dark:text-amber-400;
+}
+
+.detail-meta span:nth-child(2) svg {
+  @apply bg-teal-100 text-teal-700
+    dark:bg-teal-500/10 dark:text-teal-400;
+}
+
+.detail-meta span:nth-child(3) svg {
+  @apply bg-orange-100 text-orange-600
+    dark:bg-orange-500/10 dark:text-orange-400;
+}
+/* ========================================
+   EXPLORE MENU BUTTON
+======================================== */
+
+.outlet-detail .primary-btn {
+  @apply inline-flex w-full items-center
+    justify-center gap-3 rounded-xl
+    bg-primary px-6 py-3.5
+    text-sm font-bold text-white
+    shadow-lg shadow-indigo-600/20
+    transition-all duration-200
+    hover:-translate-y-0.5
+    hover:bg-primary-hover hover:shadow-xl
+    active:translate-y-0
+    sm:w-fit;
+}
+
+.outlet-detail .primary-btn svg {
+  @apply shrink-0 transition-transform duration-200;
+}
+
+.outlet-detail .primary-btn:hover svg {
+  @apply translate-x-1;
+}
+/* ========================================
+   BACK LINK
+======================================== */
+
+.back-link {
+  @apply mb-6 inline-flex items-center
+    gap-2 rounded-lg
+    text-sm font-semibold
+    text-text-secondary
+    transition-colors duration-200
+    hover:text-primary
+    dark:text-text-dsecondary
+    dark:hover:text-tahiti;
 }
