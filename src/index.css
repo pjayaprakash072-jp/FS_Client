@@ -222,6 +222,57 @@ NAVBAR
   @apply hidden;
 }
 
+/* ====================================================
+   SMART NAVIGATION LINKS
+==================================================== */
+
+.navbar-links,
+.mobile-navbar {
+  @apply transition-all duration-300 ease-in-out;
+}
+
+/* Visible */
+
+.nav-links-visible {
+  @apply translate-y-0 opacity-100 visible
+  pointer-events-auto;
+}
+
+/* Hidden */
+
+.nav-links-hidden {
+  @apply -translate-y-2 opacity-0 invisible
+  pointer-events-none;
+}
+
+/* Mobile navigation height animation */
+
+@media (max-width: 767px) {
+
+  .mobile-navbar {
+    @apply transition-all duration-300 ease-in-out;
+  }
+
+  .mobile-navbar.nav-links-hidden {
+    @apply h-0 min-h-0 overflow-hidden
+    border-transparent p-0;
+  }
+
+  .mobile-navbar.nav-links-visible {
+    @apply h-auto;
+  }
+
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+  .navbar-links,
+  .mobile-navbar {
+    @apply transition-none;
+  }
+}
+
 @media (max-width: 767px) {
 
   .navbar-body {
@@ -325,8 +376,6 @@ NAVBAR
     @apply px-2 py-2 text-xs;
   }
 }
-
-
 /* =========================================
   SEARCH BAR
 ========================================= */

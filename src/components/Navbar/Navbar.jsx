@@ -7,6 +7,7 @@ import Modal from "../Common/Modal";
 import Login from "../../pages/Auth/Login";
 import Register from "../../pages/Auth/Register";
 import useOpenModal from './../../context/useOpenModal';
+import useSmartNavbar from "../../hooks/useSmartNavbar";
 
   const userLinks = [
     {to:"/",label:"Dashboard"},
@@ -18,6 +19,7 @@ import useOpenModal from './../../context/useOpenModal';
 const Navbar = ({ openSidebar,dark,setDark }) => {
   const { token } = useAuth();
   const { totalItems } = useCart();
+  const showNavLinks = useSmartNavbar(10);
   const {openLogin,openRegister,setOpenLogin,setOpenRegister,loginPage,registerPage} = useOpenModal();
 
 
@@ -41,7 +43,7 @@ const Navbar = ({ openSidebar,dark,setDark }) => {
     </div>
 
 
-    <div className="navbar-links">
+    <div className={`navbar-links`}>
       {userLinks
         .filter(({ label }) => label !== "Cart")
         .map(({ to, label }) => (
@@ -96,7 +98,7 @@ const Navbar = ({ openSidebar,dark,setDark }) => {
       )}
     </div>
 
-    <div className="mobile-navbar">
+    <div className={`mobile-navbar ${showNavLinks ? "nav-links-visible" : "nav-links-hidden"}`}>
 
       {userLinks
         .filter(({ label }) => label !== "Cart")
